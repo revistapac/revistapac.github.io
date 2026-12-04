@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revista PAC · Salud Total EPS-S</title>
+<meta name="description" content="La revista digital de los Planes Complementarios de Salud Total EPS-S: bienestar, salud y novedades de tu plan para leer, escuchar y jugar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Revista PAC">
+<meta property="og:title" content="Revista PAC · Salud Total EPS-S">
+<meta property="og:description" content="Bienestar, salud y novedades de tu Plan Complementario para leer, escuchar y jugar.">
+<meta property="og:url" content="https://revistapac.github.io/">
+<meta property="og:image" content="https://revistapac.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  /* Enlaces viejos de la revista (revistapac.github.io/#/articulo) → se abren en la Edición 41 */
+  if (/^#\/./.test(location.hash)) location.replace('41/' + location.hash);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#70247D;--navy-2:#5a1c65;--brand:#70247D;--gold:#ffc83d;--gold-deep:#e8a812;
+  --cream:#f7f3ec;--ink:#16212c;--muted:#5b6876;--line:#e4ddd2;
+  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 2*clamp(16px,4vw,48px));margin-inline:auto}
+
+/* ---------- encabezado ---------- */
+.top{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(18px,3vh,28px) 0}
+.top img{height:clamp(30px,3.4vw,40px);width:auto}
+.top nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);font-size:14px;font-weight:700}
+.sig{position:relative}
+.sig-b{display:inline-flex;align-items:center;gap:6px;padding:9px 14px 9px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:rgba(112,36,125,.25);color:#fff;font:inherit;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
+.sig-b svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.sig-b:hover,.sig.open .sig-b{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.sig.open .sig-b svg{transform:rotate(180deg)}
+.sig-p{position:absolute;right:0;top:calc(100% + 10px);display:flex;gap:8px;padding:10px;border-radius:99px;background:#fff;box-shadow:0 18px 40px -16px rgba(112,36,125,.6);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s var(--ease),visibility 0s .22s}
+.sig-p::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+@media (hover:hover){.sig:hover .sig-p{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s var(--ease)}.sig:hover .sig-b{background:var(--gold);border-color:var(--gold);color:var(--navy)}.sig:hover .sig-b svg{transform:rotate(180deg)}}
+.sig:focus-within .sig-p,.sig.open .sig-p{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s var(--ease)}
+.sig-p a{text-decoration:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:#f4ebf6;transition:background .2s,color .2s,transform .2s}
+.sig-p a:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.sig-p svg{width:19px;height:19px}
+.top nav>a{text-decoration:none;opacity:.85;transition:opacity .2s}
+.top nav>a:hover{opacity:1;color:var(--gold)}
+
+/* ---------- portada: edición más reciente ---------- */
+.hero{position:relative;min-height:min(calc(100svh - clamp(44px,6vh,72px)),900px);display:flex;align-items:center;overflow:hidden;color:#fff;background:var(--navy)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(92,26,104,.95) 0%,rgba(112,36,125,.82) 38%,rgba(112,36,125,.35) 70%,rgba(112,36,125,.12) 100%),
+  linear-gradient(0deg,rgba(112,36,125,.9) 0%,rgba(112,36,125,0) 35%)}
+.hero .wrap{position:relative;z-index:2;padding:clamp(110px,16vh,150px) 0 clamp(60px,9vh,90px)}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:8px 14px;border-radius:99px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--navy);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.ed-meta{margin:0;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:var(--font-display);font-weight:300;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.025em;margin:.18em 0 0;max-width:11ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold);font-weight:400}
+.hero p.lead{font-family:var(--font-display);font-size:clamp(18px,1.7vw,23px);line-height:1.45;max-width:36ch;margin:22px 0 0;opacity:.92}
+.temas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;max-width:640px}
+.temas li{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:17px 28px 17px 30px;border-radius:99px;background:var(--gold);color:var(--navy);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 18px 40px -18px rgba(255,200,61,.8);transition:transform .25s var(--ease),box-shadow .25s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 24px 46px -18px rgba(255,200,61,.95)}
+.cta svg{width:20px;height:20px;transition:transform .25s var(--ease)}
+.cta:hover svg{transform:translateX(4px)}
+.down{position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none}
+.down i{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative}
+.down i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:1;transform:none}80%{opacity:0;transform:translateY(10px)}100%{opacity:0}}
+
+/* entrada suave */
+.in{opacity:0;transform:translateY(22px);animation:in .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* ---------- todas las ediciones ---------- */
+.eds{padding:clamp(64px,10vh,110px) 0}
+.sec-k{font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#d0458f}
+.sec-h{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(28px,4vh,44px)}
+.sec-h h2{font-family:var(--font-display);font-weight:300;font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em;margin:.2em 0 0;color:var(--navy)}
+.sec-h p{margin:0;max-width:44ch;color:var(--muted);font-size:17px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(18px,2.4vw,30px)}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 var(--line),0 22px 40px -28px rgba(112,36,125,.45);transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 1px 0 var(--line),0 34px 56px -28px rgba(112,36,125,.55)}
+.card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .no{position:absolute;left:16px;top:16px;font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--navy);background:var(--gold);border-radius:99px;padding:6px 13px}
+.card .new{position:absolute;right:16px;top:16px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:#d0458f;border-radius:99px;padding:7px 11px}
+.card .bd{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.card small{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+.card h3{font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.12;margin:8px 0 0;color:var(--navy)}
+.card p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--navy)}
+.card .go svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.card:hover .go svg{transform:translateX(4px)}
+.card.soon{background:transparent;border:2px dashed #cfc6b8;box-shadow:none;align-items:center;justify-content:center;text-align:center;min-height:300px;padding:30px}
+.card.soon:hover{transform:none}
+.card.soon b{font-family:var(--font-display);font-weight:400;font-size:26px;color:var(--navy)}
+.card.soon span{margin-top:8px;color:var(--muted);font-size:15px}
+
+/* ---------- qué encuentras ---------- */
+.feat{background:#fff;padding:clamp(60px,9vh,96px) 0;border-block:1px solid var(--line)}
+.feat ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+.feat li{padding:6px 4px}
+.feat .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#f4ebf6;color:var(--brand)}
+.feat .ic svg{width:26px;height:26px}
+.feat h3{font-family:var(--font-display);font-weight:400;font-size:23px;margin:16px 0 0;color:var(--navy)}
+.feat p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* ---------- pie ---------- */
+.foot{background:var(--navy);color:#f3e3f5;padding:clamp(52px,8vh,80px) 0 28px}
+.foot .row{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap}
+.foot img{height:38px;width:auto}
+.foot .about{max-width:34ch;margin:16px 0 0;font-size:15px;line-height:1.5}
+.foot h4{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.25);transition:background .2s,color .2s,border-color .2s}
+.soc a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.soc svg{width:19px;height:19px}
+.yt{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;font-size:15px;color:#fff;text-decoration:none}
+.yt svg{width:26px;height:26px;color:#ff3b30}
+.yt:hover{color:var(--gold)}
+.legal{margin-top:clamp(40px,6vh,60px);padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#d9bfdd}
+
+@media (max-width:900px){.feat ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .top nav>a{display:none}
+  .sig-b{padding:8px 12px 8px 14px;font-size:13px}
+  .hero{min-height:calc(100svh - 48px);align-items:flex-end}
+  .hero::after{background:linear-gradient(0deg,rgba(112,36,125,.97) 0%,rgba(112,36,125,.85) 48%,rgba(112,36,125,.3) 78%,rgba(112,36,125,.45) 100%)}
+  .hero .wrap{padding-bottom:40px}
+  .down{display:none}
+  .hero h1{font-size:clamp(40px,12vw,56px)}
+  .temas li{font-size:12.5px;padding:7px 12px}
+  .cta{width:100%;justify-content:center}
+  .grid{grid-template-columns:1fr}
+  .feat ul{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}.badge i,.down i::after{animation:none}}
+</style>
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zna8u40sff");
+</script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQS624HZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="./" aria-label="Revista PAC, inicio"><img src="assets/logo-salud-total-blanco.png" alt="Salud Total EPS-S · PAC Planes Complementarios"></a>
+    <nav aria-label="Principal"><a href="#ediciones">Ediciones</a>
+      <div class="sig">
+        <button type="button" class="sig-b" id="sigB" aria-expanded="false" aria-controls="sigP">Síguenos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="sig-p" id="sigP" role="menu" aria-label="Redes sociales de Salud Total">
+          <a href="https://web.facebook.com/saludtotaleps" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+          <a href="https://www.instagram.com/saludtotalpac" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.linkedin.com/company/saludtotaleps/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9h3v11h-3zM6 3.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.5h.1c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2 3.7 4.7V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/></svg></a>
+          <a href="https://x.com/EPSSaludTotal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9h-3l7-7.9L2 3.5h6.2l4.3 5.4zm-1 15.2h1.7L7.3 5.2H5.5z"/></svg></a>
+          <a href="https://www.tiktok.com/@saludtotalepsoficial?lang=es" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== EDICIÓN MÁS RECIENTE (se llena sola con la primera de la lista EDICIONES) ===== -->
+  <section class="hero" id="hero" aria-label="Edición más reciente">
+    <img class="poster" id="hPoster" src="" alt="">
+    <video id="hVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="wrap">
+      <p class="ed-meta in" style="--d:.05s" id="hMeta"></p>
+      <h1 class="in" style="--d:.2s" id="hTitle"></h1>
+      <p class="lead in" style="--d:.3s" id="hDesc"></p>
+      <a class="cta in" style="--d:.46s" id="hCta" href="#">Leer la edición <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <a class="down" href="#ediciones"><i></i>Todas las ediciones</a>
+  </section>
+
+  <!-- ===== TODAS LAS EDICIONES ===== -->
+  <section class="eds" id="ediciones" aria-labelledby="edsTitle">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="sec-k">Revista PAC</span><h2 id="edsTitle">Todas las ediciones</h2></div>
+        <p>Cada edición trae artículos para leer y escuchar, videos, una pausa activa y un juego.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== QUÉ ENCUENTRAS ===== -->
+  <section class="feat" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-h"><div><span class="sec-k">En cada edición</span><h2 id="featTitle">Más que una revista</h2></div></div>
+      <ul>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg></span><h3>Artículos</h3><p>Temas de salud y bienestar explicados por especialistas, en palabras sencillas.</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><h3>Audio y video</h3><p>Escucha los artículos narrados y mira los videos mientras lees.</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 21l4-8 4 8M6 10l6 1 6-1"/></svg></span><h3>Pausas activas</h3><p>Ejercicios guiados de pocos minutos para hacer desde tu puesto.</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/></svg></span><h3>Juegos</h3><p>Pon a prueba lo que aprendiste y descubre datos de tu Plan Complementario.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="redes">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <img src="assets/logo-salud-total-blanco.png" alt="Salud Total EPS-S · PAC Planes Complementarios">
+        <p class="about">Una publicación para los afiliados a los Planes Complementarios de Salud Total EPS-S.</p>
+      </div>
+      <div>
+        <h4>Síguenos en redes sociales</h4>
+        <div class="soc">
+          <a href="https://web.facebook.com/saludtotaleps" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+          <a href="https://www.instagram.com/saludtotalpac" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.linkedin.com/company/saludtotaleps/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9h3v11h-3zM6 3.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.5h.1c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2 3.7 4.7V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/></svg></a>
+          <a href="https://x.com/EPSSaludTotal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9h-3l7-7.9L2 3.5h6.2l4.3 5.4zm-1 15.2h1.7L7.3 5.2H5.5z"/></svg></a>
+          <a href="https://www.tiktok.com/@saludtotalepsoficial?lang=es" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+        </div>
+        <a class="yt" href="https://www.youtube.com/watch?v=FGtfu9HFrHs&amp;list=PLsqPvV8gnLavYW7ewHjT-RKVnv9pRsDgl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z"/><path d="M10 15V9l5.2 3z" fill="#fff"/></svg>¿Tienes alguna duda? Visita nuestro canal de YouTube</a>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2027</span> Salud Total EPS-S · Planes Complementarios</span><span>Vigilado Supersalud</span></div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   LISTA DE EDICIONES — para publicar una nueva, agrega su bloque ARRIBA
+   (la primera de la lista es la que sale grande en la portada).
+   Cada edición vive en su propia carpeta: 41/, 42/, 43/...
+   ===================================================================== */
+var EDICIONES = [
+  {
+    num: 41,
+    mes: 'Enero 2027',
+    url: '41/',
+    titulo: 'Este año, tu propósito eres <em>tú</em>',
+    desc: 'Empezamos el año contigo, con ideas sencillas para cuidar tu bienestar y tu salud, y las novedades de tu Plan Complementario.',
+    temas: ['Dietas de fin de año', 'Plan Delta', 'Medicina alternativa', 'Pausa activa', 'Juego Combo Bienestar'],
+    img: 'assets/ed41.jpg',
+    video: '41/media/portada.mp4',
+    poster: '41/media/portada-poster.jpg'
+  }
+];
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var plain = function(html){ var d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
+
+  /* portada: la edición más reciente */
+  var E = EDICIONES[0];
+  $('hMeta').textContent = 'Edición ' + E.num + ' · ' + E.mes;
+  $('hTitle').innerHTML = E.titulo;
+  $('hDesc').textContent = E.desc;
+  $('hCta').href = E.url;
+  $('hCta').firstChild.nodeValue = 'Leer la Edición ' + E.num + ' ';
+  $('hPoster').src = E.poster || E.img;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (E.video && !reduce) { $('hVideo').poster = E.poster || ''; $('hVideo').src = E.video; } else { $('hVideo').remove(); }
+
+  /* todas las ediciones */
+  var html = EDICIONES.map(function(e, i){
+    return '<a class="card" href="' + e.url + '">' +
+      '<div class="ph"><img src="' + e.img + '" alt="Portada de la Revista PAC, Edición ' + e.num + '" loading="lazy"><span class="no">Edición ' + e.num + '</span>' + (i === 0 ? '<span class="new">Nueva</span>' : '') + '</div>' +
+      '<div class="bd"><small>' + e.mes + '</small><h3>' + plain(e.titulo) + '</h3><p>' + e.temas.join(' · ') + '</p><span class="go">Leer edición ' + arrow + '</span></div></a>';
+  }).join('');
+  html += '<div class="card soon" aria-hidden="true"><b>Edición ' + (EDICIONES[0].num + 1) + '</b><span>Muy pronto</span></div>';
+  $('grid').innerHTML = html;
+  /* Síguenos: despliega los íconos de las redes */
+  var sig = document.querySelector('.sig'), sigB = $('sigB');
+  sigB.addEventListener('click', function(e){ e.stopPropagation(); var o = sig.classList.toggle('open'); sigB.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function(e){ if (!sig.contains(e.target)) { sig.classList.remove('open'); sigB.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { sig.classList.remove('open'); sigB.setAttribute('aria-expanded', 'false'); } });
+  $('yr').textContent = Math.max(new Date().getFullYear(), 2027);
+
+  /* medición: qué edición abren desde la página principal */
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[href$="/"]'); if (!a || a.getAttribute('href') === './') return;
+    try { window.clarity && clarity('event', 'abrir-edicion-' + a.getAttribute('href').replace(/\W/g,'')); } catch(e){}
+    try { dataLayer.push({event:'abrir_edicion', edicion:a.getAttribute('href').replace(/\W/g,'')}); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
