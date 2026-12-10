@@ -48,7 +48,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cover{justify-content:center}
 .cover::after{content:"";position:absolute;inset:0;background:rgba(112,36,125,.5)}
 .mast{position:absolute;top:clamp(18px,3.4vh,32px);left:var(--side);z-index:2;display:flex;align-items:center;gap:14px}
-.mast img{height:clamp(26px,2.6vw,34px);width:auto}
+.mast a{display:block;transition:opacity .2s,transform .2s}
+.mast a:hover{opacity:.85;transform:translateY(-1px)}
+.mast .lg-st{height:clamp(24px,2.6vw,34px);width:auto}
+.mast .lg-pac{height:clamp(28px,3vw,40px);width:auto}
+.mast .lg-sl{display:block;width:1.5px;height:clamp(28px,3.2vw,42px);background:rgba(255,255,255,.7);transform:rotate(22deg);margin:0 -4px}
 .mast span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding-left:14px;border-left:1px solid rgba(255,255,255,.45)}
 .hero{position:relative;z-index:2;text-align:center;padding:0 clamp(24px,8vw,120px);max-width:1200px}
 .kicker{display:inline-block;font-size:clamp(12px,1.1vw,14px);letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:20px}
@@ -1503,6 +1507,19 @@ img[data-broken]{visibility:hidden}
   .rp-pago{padding-top:124px}
 }
 @media (prefers-reduced-motion:reduce){.reader .rp1,.reader .rpromo{transition-duration:.01s!important}.rp-cue,.rp-cue::before{animation:none}}
+/* «Volver»: la misma píldora de «Hay más», a la izquierda y centrada */
+.rp-top .rp-up,#read-editorial .back,#read-pausa .pz-back{position:fixed;left:clamp(10px,1.6vw,24px);top:50%;right:auto;bottom:auto;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:6px;width:auto;height:auto;padding:16px 10px 12px;border:0;border-radius:99px;background:var(--gold);color:#3b0a70;font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:0 14px 30px -12px rgba(40,0,60,.55);animation:rpNudgeL 1.8s ease-in-out infinite}
+.rp-top .rp-up span,#read-editorial .back span,#read-pausa .pz-back span{display:block!important;writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;letter-spacing:.14em}
+.rp-top .rp-up svg,#read-editorial .back svg,#read-pausa .pz-back svg{width:22px;height:22px}
+.rp-top .rp-up::before,#read-editorial .back::before,#read-pausa .pz-back::before{content:"";position:absolute;inset:-6px;border-radius:99px;border:2px solid var(--gold);opacity:0;animation:rpRing 1.8s ease-out infinite;pointer-events:none}
+.rp-top .rp-up:hover,#read-editorial .back:hover,#read-pausa .pz-back:hover{background:#fff}
+@media (max-width:760px){#read-editorial .ed2 .ed-col{padding-left:52px;padding-right:18px}#read-editorial .ed2 .ed-foto figcaption{left:52px}}
+#read-pausa .pz-back{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#read-pausa .pz-page.run ~ .pz-back,#read-pausa .pz-page.done ~ .pz-back{opacity:1;visibility:visible;transition:opacity .4s}
+@keyframes rpNudgeL{0%,100%{transform:translateY(-50%)}50%{transform:translate(-5px,-50%)}}
+@media (max-width:760px){.rp-top .rp-up,#read-editorial .back,#read-pausa .pz-back{left:8px;padding:12px 7px 9px;font-size:10.5px}.rp-top .rp-up svg,#read-editorial .back svg,#read-pausa .pz-back svg{width:18px;height:18px}}
+@media (prefers-reduced-motion:reduce){.rp-top .rp-up,#read-editorial .back,#read-pausa .pz-back,.rp-top .rp-up::before,#read-editorial .back::before,#read-pausa .pz-back::before{animation:none}}
+
 
 /* ================= PLAN DELTA: los sellos invitan a tocarlos ================= */
 .pp-win.hint .stp.inked:not(.seen)::after{content:"";position:absolute;inset:-7%;border-radius:inherit;border:3px solid var(--gold);opacity:0;pointer-events:none;animation:stpRing 2.4s ease-out infinite;animation-delay:calc(var(--d,0s) * .6)}
@@ -1692,7 +1709,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
       <!-- Fondo en bucle (sin sonido). Para cambiarlo, reemplaza media/portada.mp4 -->
       <video autoplay muted loop playsinline preload="auto" poster="media/portada-poster.jpg" aria-hidden="true"><source src="media/portada.mp4" type="video/mp4"></video>
     </div>
-    <div class="mast si" style="--d:0s"><img src="logo-salud-total-blanco.png" alt="Salud Total EPS-S"><span>Magazine PAC · Edición 41 · Enero 2027</span></div>
+    <div class="mast si" style="--d:0s"><a href="https://saludtotal.com.co/" target="_blank" rel="noopener" aria-label="Salud Total EPS-S (abre el sitio de Salud Total)"><img src="logo-saludtotal.svg" alt="Salud Total EPS-S" class="lg-st"></a><i class="lg-sl" aria-hidden="true"></i><a href="https://saludtotal.com.co/home-planes-complementarios/" target="_blank" rel="noopener" aria-label="Planes Complementarios (abre el sitio de los Planes Complementarios)"><img src="logo-planes-complementarios.svg" alt="PAC Planes Complementarios" class="lg-pac"></a><span>Magazine PAC · Edición 41 · Enero 2027</span></div>
     <div class="hero">
       <span class="kicker si" style="--d:.1s">Bienvenido 2027</span>
       <h1 class="si" style="--d:.2s">Este año, tu propósito eres <em>tú</em></h1>
@@ -1746,7 +1763,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
           <p class="vj-lead">No elijas entre cuidar tu salud en Colombia o asegurar tus días en el extranjero. <b>Con Plan Delta tienes las dos</b> con</p>
           <div class="vj-paxw">
             <div class="vj-pax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg><div><small>Asistencia internacional a cargo de</small><strong>PAX Assistance</strong></div></div>
-            <p class="vj-price" aria-label="Plan Delta por 8.050 pesos al día, sin IVA"><span class="tk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><em>Tu pase</em></span><span class="pv"><small class="lb">Estas y más coberturas por solo</small><span class="row"><b><sup>$</sup>8.050</b><span class="u">al día<small>Sin IVA</small></span></span></span><i class="sh"></i></p>
+            <p class="vj-price" aria-label="Plan Delta por 8.452 pesos al día, IVA incluido"><span class="tk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><em>Tu pase</em></span><span class="pv"><small class="lb">Estas y más coberturas por solo</small><span class="row"><b><sup>$</sup>8.452</b><span class="u">al día</span></span></span><i class="sh"></i></p>
           </div>
                     <p class="vj-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L4.6 15.6a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg>Toca cada sello del pasaporte y descubre su beneficio.</p>
           <div class="vj-nav"><button id="vjPrev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vjPg">Página 1 de 2</span><button id="vjNext" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="vj-close" id="vjClose" aria-label="Cerrar el pasaporte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1875,7 +1892,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
 <!-- ================= LECTURA: EDITORIAL (sin scroll) ================= -->
 <article class="reader" id="read-editorial" data-reader="editorial" aria-label="Editorial" aria-hidden="true">
   <button class="home" data-home aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
-  <button class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button class="back" data-back aria-label="Volver"><span>Volver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="ed-page ed2">
     <div class="ed-tip" role="dialog" aria-hidden="true"></div>
     <figure class="ed-foto ri" style="--d:0s"><img src="editorial-presidente.webp" alt="Dr. Jorge Alberto Tamayo Saldarriaga, presidente de Salud Total EPS-S">
@@ -1964,7 +1981,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
   </div>
   <!-- Promocional del artículo 1 en su propia diapositiva (el audio sigue sonando en segundo plano) -->
   <section class="rpromo rp-pago" aria-label="Promocional · Paga tu Plan PAC con el botón Bancolombia" aria-hidden="true">
-    <div class="rp-top"><button type="button" class="rp-up" data-rp="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver al artículo</span></button><button type="button" class="rp-media" data-rp-media data-kind="audio"><svg class="i-pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Pausar audio</span></button></div>
+    <div class="rp-top"><button type="button" class="rp-up" data-rp="up" aria-label="Volver al artículo"><span>Volver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rp-media" data-rp-media data-kind="audio"><svg class="i-pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Pausar audio</span></button></div>
           <aside class="promo-box" aria-label="Promocional">
             <div style="position:relative;z-index:1">
               <span class="tag">Promocional · Afiliación PAC</span>
@@ -2309,7 +2326,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
   </div>
     <!-- Promocional del artículo 2 en su propia diapositiva: Directorio Médico PAC en 5 pasos (el video sigue en segundo plano) -->
     <section class="dsh rpromo noswipe" id="dirSheet" aria-hidden="true" aria-label="Promocional · Cómo usar el Directorio Médico PAC">
-      <div class="rp-top"><button type="button" class="rp-up" data-rp="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver al artículo</span></button><button type="button" class="rp-media" data-rp-media data-kind="video"><svg class="i-pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Pausar video</span></button></div>
+      <div class="rp-top"><button type="button" class="rp-up" data-rp="up" aria-label="Volver al artículo"><span>Volver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rp-media" data-rp-media data-kind="video"><svg class="i-pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Pausar video</span></button></div>
       <div class="dsh-in">
         <div class="dsh-txt">
           <span class="tag">Promocional · Directorio Médico PAC</span>
@@ -2473,6 +2490,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
       </section>
     </div>
   </div>
+  <button type="button" class="pz-back" id="pzBack" aria-label="Volver al inicio de la pausa"><span>Volver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </article>
 
 
@@ -3120,6 +3138,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
     ppBtn.addEventListener('click', function(){ playing ? pause() : play(); });
     $('#pzSkip').addEventListener('click', function(){ goStep(si + 1); });
     $('#pzAgain').addEventListener('click', start);
+    $('#pzBack').addEventListener('click', function(){ pause(); fig.setAttribute('class', 'pz-fig'); show(intro); });
     /* recordatorio en el calendario: archivo .ics con dos pausas diarias de lunes a viernes */
     $('#pzCal').addEventListener('click', function(){
       var d = new Date(); d.setDate(d.getDate() + 1); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
@@ -4011,7 +4030,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
   function startMusic(){
     if (!au || musicOn || ended || manual) return;
     try { au.currentTime = Math.min(nowT(), 4.9); } catch (e) {}
-    au.volume = 1;
+    au.volume = .55;   /* el archivo ya viene más bajo; aquí se suaviza un poco más en computador */
     var pr = au.play();
     if (pr && pr.then) pr.then(function(){ musicOn = true; sndBtn.classList.remove('on'); }, function(){ sndBtn.classList.add('on'); });
     else musicOn = true;
