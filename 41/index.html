@@ -1541,92 +1541,7 @@ img[data-broken]{visibility:hidden}
   .tv-links .fullbtn{padding:10px 18px 10px 14px;font-size:14px}
 }
 
-/* =====================================================================
-   INTRO · showreel del logo Magazine PAC al abrir la revista
-   (estilo "logo fijo al centro + cortes rápidos de los temas")
-   ===================================================================== */
-.intro{position:fixed;inset:0;z-index:500;overflow:hidden;background:#5a1c65;color:#fff;--lw:900px;--ts:80px}
-.intro.out{background:transparent;pointer-events:none}
-.intro.out .ix-shots,.intro.out .ix-shade,.intro.out .ix-edge,.intro.out .in-stage,.intro.out .ix-cap{visibility:hidden}
-.ix-shots{position:absolute;inset:0}
-.ix-l{position:absolute;inset:0;overflow:hidden;visibility:hidden;contain:strict;backface-visibility:hidden}
-.ix-l>img,.ix-l>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.ix-l>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ix-l>img.ix-blur{display:none;filter:blur(22px) brightness(.78);transform:scale(1.18)}
-.ix-l.fitm>img.ix-blur{display:block}
-.ix-l.fitm>video{object-fit:contain}
-.ix-dog{position:absolute;left:50%;top:42%;height:min(78%,calc(92vw * 970 / 720));aspect-ratio:720/970;transform:translate(-50%,-50%);transform-origin:50% 70%;will-change:transform}
-.ix-dog>img,.ix-dog>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.ix-bagico{position:absolute;left:38.2%;top:75.7%;width:19.4%;height:14.5%;overflow:visible;mix-blend-mode:multiply;opacity:.95}
-.ix-duo-m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.08);will-change:transform}
-.ix-tint{position:absolute;inset:0;mix-blend-mode:multiply}
-.ix-word{position:absolute;left:50%;top:52%;white-space:nowrap;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1;color:#fff;text-transform:uppercase;transform:translate(-50%,-50%);will-change:transform,filter;text-shadow:0 4px 30px rgba(0,0,0,.18)}
-.ix-word.outline{color:transparent;-webkit-text-stroke:max(2px,.035em) #fff;text-shadow:none}
-.ix-word.glow{text-shadow:0 0 28px rgba(150,220,255,.85),0 0 4px rgba(255,255,255,.6)}
-.ix-kbox{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%)}
-.ix-kw{display:block;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;line-height:1;white-space:nowrap;padding:.55em .8em;will-change:transform}
-.ix-kf{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ix-dogw{top:auto;bottom:max(6vh,26px);transform:translateX(-50%);color:#014c8d;text-shadow:none}
-.ix-dogw span{display:inline-block;white-space:pre}
-.ix-hdr{position:absolute;left:var(--side);top:clamp(14px,3vh,30px);height:clamp(18px,4.2vh,40px);width:auto;max-width:calc(100vw - var(--side) * 2 - 150px);object-fit:contain;object-position:left center;z-index:2;pointer-events:none}
-.ix-pgfoto{position:absolute;left:clamp(14px,4.5vmin,48px);right:clamp(14px,4.5vmin,48px);top:clamp(14px,4.5vmin,48px);bottom:calc(clamp(14px,4.5vmin,48px) + min(22vh,24vw));overflow:hidden;border-radius:6px}
-.ix-pgfoto>img,.ix-pgfoto>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.ix-pgword{position:absolute;left:clamp(14px,4.5vmin,48px);bottom:clamp(10px,3vmin,34px);font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:min(18vh,15vw);line-height:1;letter-spacing:-.025em;white-space:nowrap}
-.ix-pgnum{position:absolute;right:clamp(14px,4.5vmin,48px);bottom:calc(clamp(10px,3vmin,34px) + .5em);font:600 clamp(10px,1.6vmin,15px)/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;text-align:right;opacity:0}
-.ix-pgnum b{display:block;font-size:2.4em;letter-spacing:0}
-@media (max-aspect-ratio:1/1){.ix-pgnum span{display:none}.ix-pgnum{bottom:calc(clamp(10px,3vmin,34px) + .2em)}}
-.ix-pgsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.6));opacity:0;pointer-events:none}
-.ix-bw{position:absolute;left:50%;top:calc(50% + var(--ih,180px) * .62);transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
-.ix-bw span{display:block;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1;font-size:clamp(34px,min(10vw,12vh),130px);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45),0 6px 34px rgba(0,0,0,.5)}
-.ix-bw.low{top:auto;bottom:max(6vh,26px)}
-.ix-bw i{display:block;height:max(5px,.6vh);width:46%;margin:.55em auto 0;border-radius:3px;transform-origin:0 50%}
-.ix-dot{position:absolute;border-radius:50%;background:#f7f3ea}
-.ix-tile{position:absolute;left:50%;top:50%;width:var(--ts);height:var(--ts);margin:calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2);background:url(juego/combo/fichas.webp) 0 0/600% 400% no-repeat;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
-.ix-shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to top,rgba(5,18,38,.84) 0%,rgba(5,18,38,.42) 36%,rgba(5,18,38,.2) 68%,rgba(5,18,38,.3) 100%)}
-.ix-edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
-/* logo: el ícono queda fijo en el centro de la pantalla */
-.in-stage{position:absolute;left:50%;top:50%;width:var(--lw);transform:translate(-50%,-50%)}
-.in-logo{display:block;width:100%;height:auto;overflow:visible}
-.in-logo.neg{filter:drop-shadow(0 6px 22px rgba(0,0,0,.35))}
-.in-pac{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:267.16px;letter-spacing:-.08em;fill:#014c8d}
-.in-mag{font-family:'futura-100','Jost','Futura','Century Gothic',system-ui,sans-serif;font-weight:700;font-size:155.64px;letter-spacing:-.04em;fill:#0b4b8a}
-.in-salud{font-family:'futura-pt','Jost','Futura','Century Gothic',system-ui,sans-serif;font-weight:300;font-size:115.85px;letter-spacing:-.06em;fill:#014c8d}
-.in-tag{position:absolute;left:0;right:0;top:100%;margin:clamp(8px,2.6vh,30px) 0 0;text-align:center;font:700 clamp(12px,1.5vw,19px)/1 var(--font-body);letter-spacing:.26em;text-transform:uppercase;color:#5b6876;opacity:0;white-space:nowrap}
-/* textos de cada tema */
-.ix-cap{position:absolute;left:0;right:0;bottom:max(12vh,84px);height:0;pointer-events:none}
-.ix-c{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(92vw,1040px);text-align:center;visibility:hidden}
-.ix-eb{display:inline-block;overflow:hidden;vertical-align:top;margin-bottom:.85em;font:700 clamp(11px,min(1.3vw,2.1vh),15px)/1.2 var(--font-body);letter-spacing:.26em;text-transform:uppercase;color:#fcc00d}
-.ix-eb>span{display:inline-block}
-.ix-tx{font-family:'futura-100','Jost','Futura','Century Gothic',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,min(6.4vw,9.5vh),92px);line-height:1.04;letter-spacing:-.012em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.28);text-wrap:balance}
-.ix-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .12em;margin:0 -.02em}
-.ix-wi{display:inline-block;will-change:transform}
-.ix-c.box .ix-tx{text-shadow:none}
-.ix-c.box .ix-wi{background:#5a1c65;padding:.03em .2em .1em}
-.ix-c.box .ix-w{padding:0;margin:0 -.03em .08em}
-.ix-c.box .ix-eb>span{background:#5a1c65;padding:.45em .7em}
-/* salida: barrido de colores que descubre la portada */
-.in-wipe{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.in-wipe i{position:absolute;top:-25%;bottom:-25%;left:-25%;width:150%;transform:translateX(-140%) skewX(-14deg);will-change:transform}
-.in-wipe i:nth-child(1){background:linear-gradient(100deg,#fcc00d,#ffdf10)}
-.in-wipe i:nth-child(2){background:linear-gradient(100deg,#d11a57,#bb2077 45%,#8a1650)}
-.in-wipe i:nth-child(3){background:linear-gradient(100deg,#155faa,#064e8e 50%,#5a1c65)}
-.in-skip{position:absolute;left:50%;bottom:max(clamp(16px,3.2vh,34px),env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 17px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);background:rgba(112,36,125,.35);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;opacity:0;transition:opacity .45s,background .2s,color .2s,border-color .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.in-skip svg{width:15px;height:15px}
-.in-skip:hover{background:#fff;color:#5a1c65}
-.intro.light .in-skip{border-color:rgba(1,76,141,.25);background:rgba(255,255,255,.7);color:#014c8d}
-.intro.light .in-skip:hover{background:#014c8d;color:#fff}
-.intro.ready .in-skip{opacity:1}
-/* el perrito y el botón, más pequeños y centrados sobre blanco */
-@media (max-aspect-ratio:1/1){.ix-snd{position:absolute;left:var(--side);top:clamp(14px,3vh,30px);z-index:3;display:none;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);background:rgba(112,36,125,.45);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ixPulse 1.6s ease-in-out infinite}
-.ix-snd svg{width:17px;height:17px}
-.ix-snd.on{display:inline-flex}
-.intro.light .ix-snd{border-color:rgba(1,76,141,.25);background:rgba(255,255,255,.75);color:#014c8d}
-.intro.out .ix-snd{display:none}
-@keyframes ixPulse{50%{transform:scale(1.06)}}
-.intro.out .in-skip{opacity:0}
-/* mientras corre la intro, la portada espera para hacer su entrada */
-body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
-/* FIN INTRO CSS */
+
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -1647,57 +1562,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
 </head>
 <body>
 
-<!-- ================= INTRO: showreel del logo al abrir la revista =================
-     Para quitarla, borra este bloque completo (y el script "INTRO" al final). -->
-<div class="intro" id="intro" title="Toca para saltar la intro" style="cursor:pointer" role="img" aria-label="Magazine PAC · Salud Total: salud, bienestar, energía, nutrición, hábitos, cuidado, descanso, prevención, juegos y familia.">
-  <div class="ix-shots" id="ixShots"></div>
-  <div class="ix-shade" id="ixShade"></div>
-  <img class="ix-hdr" id="ixHdr" src="logo-salud-total-blanco.png" alt="">
-  <svg class="ix-edge" id="ixEdge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="ixEdgeL" x1="0" y1="0" x2="0" y2="100" stroke="#f7f3ea" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-  <div class="in-stage">
-    <svg class="in-logo" id="ixLogo" viewBox="0 0 1300 622.95" aria-hidden="true">
-      <defs>
-        <linearGradient id="inG1" x1="413.67" y1="385.95" x2="244.91" y2="49.65" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fcc00d"/><stop offset="1" stop-color="#ffdf10"/></linearGradient>
-        <linearGradient id="inG2" x1="110.12" y1="186.71" x2="403.36" y2="395.39" gradientUnits="userSpaceOnUse"><stop offset=".05" stop-color="#d11a57"/><stop offset=".37" stop-color="#bb2077"/><stop offset="1" stop-color="#6e1244"/></linearGradient>
-        <linearGradient id="inG3" x1="63.8" y1="303.46" x2="408.97" y2="440.41" gradientUnits="userSpaceOnUse"><stop offset=".12" stop-color="#155faa"/><stop offset=".43" stop-color="#064e8e"/><stop offset=".5" stop-color="#084985"/><stop offset="1" stop-color="#1a3053"/></linearGradient>
-        <symbol id="ixSymMono" viewBox="44 42 384 388">
-          <polygon points="48.65 262.84 115.99 256.41 197.68 382.66 422.93 394.96 198.67 424.74 48.65 262.84"/>
-          <polygon points="123.1 139.23 188.09 156.26 221.54 303.92 422.93 394.96 206.39 341.15 123.1 139.23"/>
-          <polygon points="237.23 46.43 244.27 266.46 422.93 394.96 416.77 174.05 237.23 46.43"/>
-        </symbol>
-        <symbol id="ixSymPos" viewBox="44 42 384 388">
-          <polygon fill="url(#inG1)" points="237.23 46.43 244.27 266.46 422.93 394.96 416.77 174.05 237.23 46.43"/>
-          <polygon fill="url(#inG2)" points="123.1 139.23 188.09 156.26 221.54 303.92 422.93 394.96 206.39 341.15 123.1 139.23"/>
-          <polygon fill="url(#inG3)" points="48.65 262.84 115.99 256.41 197.68 382.66 422.93 394.96 198.67 424.74 48.65 262.84"/>
-        </symbol>
-        <clipPath id="ixWordClip"><rect id="ixWordClipR" x="452" y="-40" width="1400" height="720"/></clipPath>
-      </defs>
-      <!-- nombre: sale desde detrás del ícono al final -->
-      <g id="ixWord" clip-path="url(#ixWordClip)" opacity="0">
-        <g id="ixWordIn">
-          <text class="in-pac" x="483.67" y="288.14">PAC</text>
-          <text class="in-mag" x="496.8" y="424.74">Magazine</text>
-        </g>
-      </g>
-      <line id="ixLine" x1="854.19" y1="447.18" x2="854.19" y2="447.18" stroke="#014c8d" stroke-width="3.31"/>
-      <text id="ixSalud" class="in-salud" transform="translate(848.02 547.56) scale(.99 1)" opacity="0">Salud Total</text>
-      <!-- ícono: versión positiva (a color) y negativa/monocromática (blanco o azul) -->
-      <g id="inIcon">
-        <rect id="ixTile" x="14" y="12" width="444" height="444" rx="78" fill="#fff" opacity="0"/>
-        <g id="pgY"><polygon class="ix-pos" fill="url(#inG1)" points="237.23 46.43 244.27 266.46 422.93 394.96 416.77 174.05 237.23 46.43"/><polygon class="ix-mono" fill="#fff" opacity="0" points="237.23 46.43 244.27 266.46 422.93 394.96 416.77 174.05 237.23 46.43"/></g>
-        <g id="pgM"><polygon class="ix-pos" fill="url(#inG2)" points="123.1 139.23 188.09 156.26 221.54 303.92 422.93 394.96 206.39 341.15 123.1 139.23"/><polygon class="ix-mono" fill="#fff" opacity="0" points="123.1 139.23 188.09 156.26 221.54 303.92 422.93 394.96 206.39 341.15 123.1 139.23"/></g>
-        <g id="pgB"><polygon class="ix-pos" fill="url(#inG3)" points="48.65 262.84 115.99 256.41 197.68 382.66 422.93 394.96 198.67 424.74 48.65 262.84"/><polygon class="ix-mono" fill="#fff" opacity="0" points="48.65 262.84 115.99 256.41 197.68 382.66 422.93 394.96 198.67 424.74 48.65 262.84"/></g>
-      </g>
-    </svg>
-    <p class="in-tag" id="inTag">Tu revista de salud y bienestar</p>
-  </div>
-  <div class="ix-cap" id="ixCap"></div>
-  <div class="in-wipe" aria-hidden="true"><i></i><i></i><i></i></div>
-  <audio id="ixAudio" src="media/intro/musica.mp3" preload="auto"></audio>
-  <button class="ix-snd" id="ixSnd" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Activar sonido</span></button>
-  <button class="in-skip" id="inSkip" type="button">Saltar intro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M14 5l7 7-7 7"/></svg></button>
-</div>
-<!-- ================= FIN INTRO ================= -->
+
 
 <!-- ================= VITRINAS ================= -->
 <main class="deck" id="deck">
@@ -1725,19 +1590,6 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
   </section>
 
   <!-- ===== VITRINA: EDITORIAL ===== -->
-  <section class="slide vitrina split-bg" data-id="editorial" aria-label="Editorial">
-    <div class="bg"><img src="editorial-presidente.webp" alt="" style="object-position:12% 25%"></div>
-    <button class="home" data-home aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
-    <div class="vt">
-      <span class="kicker si" style="--d:0s">Editorial</span>
-      <h2 class="si" style="--d:.1s">Un nuevo año para <em>cuidarnos</em></h2>
-      <p class="byline si" style="--d:.2s"><b>Dr. Jorge Alberto Tamayo Saldarriaga</b><span>Presidente de Salud Total EPS-S</span></p>
-      <button class="more si" style="--d:.3s" data-read="editorial">Leer más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
-    <button class="cue" data-next aria-label="Ir al siguiente contenido"><i></i><span>Desliza hacia abajo</span></button>
-  </section>
-
-  <!-- ===== VITRINA: ARTÍCULO 1 · DIETAS ===== -->
   <section class="slide vitrina split-bg claro blanco" data-id="dietas" aria-label="¿Las dietas de fin de año te hacen subir el doble de peso?">
     <!-- Fondo: foto real (Freepik, licencia gratuita) con movimiento lento. Si consigues un video, reemplaza el <img> por un <video autoplay muted loop playsinline> -->
     <div class="bg"><picture><source media="(max-width:760px)" srcset="media/fotos/cena-familiar-movil.jpg"><img src="media/fotos/cena-familiar-fuego.jpg" alt="" style="object-position:70% 50%"></picture></div><i class="velo-b" aria-hidden="true"></i>
@@ -1834,6 +1686,19 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
     <button class="cue" data-next aria-label="Ir al siguiente contenido"><i></i><span>Desliza hacia abajo</span></button>
   </section>
 
+  <section class="slide vitrina split-bg" data-id="editorial" aria-label="Editorial">
+    <div class="bg"><img src="editorial-presidente.webp" alt="" style="object-position:12% 25%"></div>
+    <button class="home" data-home aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+    <div class="vt">
+      <span class="kicker si" style="--d:0s">Editorial</span>
+      <h2 class="si" style="--d:.1s">Un nuevo año para <em>cuidarnos</em></h2>
+      <p class="byline si" style="--d:.2s"><b>Dr. Jorge Alberto Tamayo Saldarriaga</b><span>Presidente de Salud Total EPS-S</span></p>
+      <button class="more si" style="--d:.3s" data-read="editorial">Leer más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <button class="cue" data-next aria-label="Ir al siguiente contenido"><i></i><span>Desliza hacia abajo</span></button>
+  </section>
+
+  <!-- ===== VITRINA: ARTÍCULO 1 · DIETAS ===== -->
   <!-- ===== CALIFICACIÓN DE LA EDICIÓN · "Tu voz cuenta" (mismos datos que la Edición 38: calificación, opinión, temas, otroTema) ===== -->
   <section class="slide op-slide" data-id="opinion" aria-label="Califica esta edición">
     <button class="home" data-home aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
@@ -1843,7 +1708,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
           <span class="kicker">Tu voz cuenta</span>
           <h2>¿Qué te pareció <em>esta edición</em>?</h2>
           <p>Queremos que la próxima edición hable de lo que a ti te importa. Responde en un minuto y de forma anónima.</p>
-          <div class="op-steps" id="opSteps" aria-hidden="true"><span class="cur"><i>1</i>Calificación</span><b></b><span><i>2</i>Temas</span><b></b><span><i>3</i>Opinión</span></div>
+          <div class="op-steps" id="opSteps" aria-hidden="true"><span class="cur"><i>1</i>Calificación</span><b></b><span><i>2</i>Temas</span></div>
           <div class="op-redes">
             <button type="button" class="op-rbtn" id="opRedesBtn" aria-expanded="false" aria-controls="opRedes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Síguenos en redes sociales</button>
             <div class="op-rlist" id="opRedes"><a href="https://web.facebook.com/saludtotaleps" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 0 0-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg></a><a href="https://www.instagram.com/saludtotalpac" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/company/saludtotaleps/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9h3v11h-3zM6 3.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.5c.4-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.1 3.9 4.9V20h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z"/></svg></a><a href="https://x.com/EPSSaludTotal" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://www.tiktok.com/@saludtotalepsoficial?lang=es" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.4 4.4 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.5 7.5 0 0 0 4.4 1.4V7.3a4.4 4.4 0 0 1-3.3-1.5z"/></svg></a></div>
@@ -1853,30 +1718,23 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
         <form class="op-box" id="opForm" novalidate>
           <!-- 1 · estrellas -->
           <div class="op-q on" data-q="0">
-            <h3><small>Paso 1 de 3</small>¿Cómo calificarías el Magazine PAC de este mes?</h3>
+            <h3><small>Paso 1 de 2</small>¿Cómo calificarías el Magazine PAC de este mes?</h3>
             <div class="op-stars" id="opStars" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas"></div>
             <p class="op-word" id="opWord" aria-live="polite"></p>
-            <div class="op-act"><button type="button" class="pbtn" data-op-next>Siguiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="op-skip" data-op-next>Omitir</button></div>
+            <div class="op-act"><button type="button" class="op-skip" data-op-next>Omitir</button></div>
           </div>
           <!-- 2 · temas -->
           <div class="op-q" data-q="1">
-            <h3><small>Paso 2 de 3</small>¿Qué temas te gustaría ver en la próxima edición?</h3>
+            <h3><small>Paso 2 de 2</small>¿Qué temas te gustaría ver en la próxima edición?</h3>
             <div class="op-chips"><label><input type="checkbox" name="tema" value="Salud mental y bienestar emocional"><span>Salud mental y bienestar emocional</span></label><label><input type="checkbox" name="tema" value="Embarazo y primeros años del bebé"><span>Embarazo y primeros años del bebé</span></label><label><input type="checkbox" name="tema" value="Salud de la mujer"><span>Salud de la mujer</span></label><label><input type="checkbox" name="tema" value="Nutrición y alimentación"><span>Nutrición y alimentación</span></label><label><input type="checkbox" name="tema" value="Actividad física y vida activa"><span>Actividad física y vida activa</span></label><label><input type="checkbox" name="tema" value="Cuidado de los adultos mayores"><span>Cuidado de los adultos mayores</span></label><label><input type="checkbox" name="tema" value="Prevención y chequeos médicos"><span>Prevención y chequeos médicos</span></label><label><input type="checkbox" name="tema" value="Telemedicina y tecnología en salud"><span>Telemedicina y tecnología en salud</span></label><label><input type="checkbox" name="tema" value="Otro" id="opOtroChk"><span>Otro</span></label></div>
             <div class="op-other" id="opOtroBox"><input class="op-in" type="text" id="opOtro" maxlength="200" placeholder="Escribe el tema que te gustaría leer" aria-label="Otro tema"></div>
-            <div class="op-act"><button type="button" class="pbtn" data-op-next>Siguiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="op-link" data-op-prev>Atrás</button></div>
-          </div>
-          <!-- 3 · opinión -->
-          <div class="op-q" data-q="2">
-            <h3><small>Paso 3 de 3</small>¿Algo más que quieras contarnos?</h3>
-            <textarea class="op-in" id="opTxt" maxlength="1000" placeholder="¿Qué te gustó? ¿Qué podemos mejorar? (opcional)"></textarea>
-            <div class="op-count"><span id="opCount">0</span> / 1000</div>
             <input class="op-hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="op-err" id="opErr" role="alert"></p>
             <div class="op-act"><button type="submit" class="pbtn" id="opSend">Enviar mi opinión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="op-link" data-op-prev>Atrás</button></div>
             <p class="op-priv">Tu respuesta es anónima: no te pedimos nombre ni datos de contacto.</p>
           </div>
           <!-- gracias -->
-          <div class="op-q op-ok" data-q="3" aria-live="polite">
+          <div class="op-q op-ok" data-q="2" aria-live="polite">
             <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
             <h3>¡Gracias por tu opinión!</h3>
             <p>Nos ayuda a construir una revista más cercana a lo que necesitas. Gracias por leer el Magazine PAC · Edición 41.</p>
@@ -3454,28 +3312,26 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
       qs.forEach(function(q, k){ q.classList.toggle('on', k === i); q.classList.toggle('out', k < i); });
       steps.forEach(function(st, k){ st.classList.toggle('cur', k === i); st.classList.toggle('ok', k < i); });
       cur = i;
-      if (i === 2) setTimeout(function(){ if (window.innerWidth > 760) $('#opTxt').focus({preventScroll:true}); }, 500);
     }
-    $$('[data-op-next]', f).forEach(function(b){ b.addEventListener('click', function(){ go(Math.min(2, cur + 1)); }); });
+    $$('[data-op-next]', f).forEach(function(b){ b.addEventListener('click', function(){ go(Math.min(1, cur + 1)); }); });
     $$('[data-op-prev]', f).forEach(function(b){ b.addEventListener('click', function(){ go(Math.max(0, cur - 1)); }); });
-    var otroChk = $('#opOtroChk'), otroBox = $('#opOtroBox'), otro = $('#opOtro'), ta = $('#opTxt'), err = $('#opErr'), send = $('#opSend');
+    var otroChk = $('#opOtroChk'), otroBox = $('#opOtroBox'), otro = $('#opOtro'), err = $('#opErr'), send = $('#opSend');
     otroChk.addEventListener('change', function(){ otroBox.classList.toggle('show', otroChk.checked); if (otroChk.checked) otro.focus({preventScroll:true}); });
-    ta.addEventListener('input', function(){ $('#opCount').textContent = ta.value.length; err.textContent = ''; });
     function data(){
       return {
         edicion: 'Magazine PAC · Edición 41',
         fecha: new Date().toISOString(),
         calificacion: rate || null,
-        opinion: ta.value.trim(),
+        opinion: '',
         temas: $$('input[name="tema"]:checked', f).map(function(c){ return c.value; }).filter(function(v){ return v !== 'Otro'; }),
         otroTema: otroChk.checked ? otro.value.trim() : ''
       };
     }
-    function done(){ go(3); try { localStorage.setItem(LAST, String(Date.now())); } catch(e){} }
+    function done(){ go(2); try { localStorage.setItem(LAST, String(Date.now())); } catch(e){} }
     f.addEventListener('submit', function(e){
       e.preventDefault(); err.textContent = '';
       var d = data();
-      if (!d.opinion && !d.temas.length && !d.otroTema && !d.calificacion) { err.textContent = 'Cuéntanos al menos una cosa: una calificación, un tema o tu opinión.'; return; }
+      if (!d.temas.length && !d.otroTema && !d.calificacion) { err.textContent = 'Califica la edición o elige al menos un tema.'; return; }
       if (f.elements['web'].value) { done(); return; }               /* trampa para robots */
       try { if (Date.now() - (+localStorage.getItem(LAST) || 0) < 20000) { err.textContent = 'Ya recibimos tu respuesta. Espera unos segundos para enviar otra.'; return; } } catch(e2){}
       if (!ENVIOS.opinion) { toast('Modo demostración: la respuesta no se guardó.'); done(); return; }
@@ -3485,7 +3341,7 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
         .catch(function(){ err.textContent = 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.'; })
         .then(function(){ send.disabled = false; send.firstChild.textContent = old; });
     });
-    function resetAll(){ f.reset(); rate = 0; paint(0); $('#opCount').textContent = '0'; otroBox.classList.remove('show'); err.textContent = ''; go(0); }
+    function resetAll(){ f.reset(); rate = 0; paint(0); otroBox.classList.remove('show'); err.textContent = ''; go(0); }
     $('#opAgain').addEventListener('click', resetAll);
     /* si la persona sale de la calificación, las estrellas y las respuestas vuelven a empezar */
     var opSl = f.closest('.slide'), seen = false;
@@ -3503,596 +3359,6 @@ body.intro .slide.on .si{opacity:0;transform:translateY(24px);transition:none}
   window.__revista = {goSlide: goSlide, openRead: openRead, closeRead: closeRead};
 })();
 </script>
-<script>
-/* =====================================================================
-   INTRO · showreel del logo Magazine PAC (unos 10,5 segundos)
-   El ícono queda fijo en el centro y detrás pasan, en cortes rápidos,
-   los temas de la edición con su texto. Para cambiar fotos, textos o
-   tiempos edita las listas TOMAS y TEXTOS (tiempos en segundos).
-   ===================================================================== */
-(function(){
-  var el = document.getElementById('intro');
-  if (!el) return;
-  var body = document.body;
-  body.classList.add('intro');
-  var $ = function(id){ return document.getElementById(id); };
-  /* mientras corre la intro, los videos de la revista (portada, etc.) se pausan para que la intro vaya fluida */
-  var pausados = [];
-  function pausarRevista(){ Array.prototype.forEach.call(document.querySelectorAll('video'), function(v){ if (el.contains(v)) return; if (!v.paused || v.autoplay) { pausados.push(v); try { v.pause(); } catch (e) {} } }); }
-  function reanudarRevista(){ pausados.forEach(function(v){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }); pausados = []; }
-  pausarRevista(); document.addEventListener('DOMContentLoaded', pausarRevista);
-  var NS = 'http://www.w3.org/2000/svg';
 
-  /* ---------- 1. TOMAS (fondos) ----------
-     k: pat = patrón de íconos · img = foto · vid = video · olas · solido · franjas · plano · fin
-     tr: sl = entra con corte diagonal (dir 0 izq→der, 1 der→izq, 2 arriba→abajo, 3 abajo→arriba) · cut = corte seco
-     ico: pos = logo a color · neg = logo en blanco · azul = logo azul oscuro (monocromático) */
-  var TOMAS = [
-    /* inicio: el logo aparece, sus hojas se abren y la hoja amarilla llena la pantalla */
-    { t:0,      k:'abre', bg:'#ffffff', ico:'pos' },
-    /* ráfagas al ritmo de la música (129 BPM, un golpe = 0.4645 s): cada toma entra con una transición distinta */
-    { t:0.929,  k:'vid', src:'media/intro/medica.mp4', poster:'media/intro/medica.jpg', from:0, pos:'66% 50%', posM:'86% 50%', w:'Salud', tr:'sl', dir:0, td:.3, ico:'neg' },
-    { t:1.393,  k:'img', src:'media/tv/03-estiramiento.jpg', posM:'62% 50%', w:'Bienestar', tr:'circ', td:.22, ico:'neg' },
-    { t:3.948, k:'img', src:'media/fotos/masaje-espalda.jpg', posM:'84% 50%', w:'Cuidado', tr:'barn', td:.22, ico:'neg' },
-    { t:4.413, k:'img', src:'media/tv/09-hidro.jpg', posM:'86% 50%', vidM:'media/intro/descanso-v.mp4', posterM:'media/intro/descanso-v.jpg', w:'Descanso', tr:'blinds', td:.24, ico:'neg' },
-    { t:4.877, k:'pat', ico:'pos', tile:1, tr:'circ', td:.2 },
-    { t:5.110, k:'img', src:'media/tv/10-consulta.jpg', posM:'96% 50%', vidM:'media/intro/prevencion-v.mp4', posterM:'media/intro/prevencion-v.jpg', w:'Prevención', tr:'push', dir:1, td:.22, ico:'neg' },
-    { t:5.574, k:'img', src:'media/juego-poster.jpg', pos:'74% 50%', w:'Juegos', tr:'zoom', td:.2, ico:'neg' },
-    { t:6.038, k:'plano', bg:'#fcc00d', tr:'sl', dir:1, td:.2, ico:'azul' },
-    /* el perrito con la familia (su buzo ya lleva el logo, por eso el ícono del centro se oculta) */
-    { t:6.271, k:'vid', src:'media/intro/familia-pac.mp4', poster:'media/intro/familia-pac.jpg', from:0, srcM:'media/intro/familia-pac-v.mp4', posterM:'media/intro/familia-pac-v.jpg', w:'Familia', tr:'barn', td:.24, ico:'neg', hide:1, noshade:1 },
-    /* cierre: las hojas vuelven y forman el logo */
-    { t:7.432, k:'fin', bg:'#ffffff', ico:'pos', tr:'circ', td:.3 }
-  ];
-  var TEXTOS = [];
-  /* intro de ~5 s: se quitan tramos de la música y de las tomas (siempre en golpes completos de 0.4645 s);
-     el tiempo real salta esos tramos. CUTS está en segundos de la línea de tiempo original. */
-  var CUTS = [[0, .4645], [.929, 3.716], [4.413, 6.735]];
-  function W(t){ var w = t; CUTS.forEach(function(c){ if (w >= c[0]) w += c[1] - c[0]; }); return w; }
-  function Wi(T){ var acc = 0; CUTS.forEach(function(c){ if (T >= c[1]) acc += c[1] - c[0]; else if (T > c[0]) acc += T - c[0]; }); return T - acc; }
-  var T_NOMBRE = 7.897;               /* el nombre sale desde detrás del ícono */
-  var T_HOJAS = 8.593;                /* las hojas se pasan como páginas */
-  var T_EXIT = 9.290, WIPE = .95, GAP = .11, T_END = T_EXIT + 2 * GAP + WIPE + .05;
-  var HOLD = .5;                      /* aquí espera (máx. 4 s) si las fotos aún no cargan */
-
-  var COL = { y:'#fcc00d', m:'#bb2077', b:'#0b4b8a', navy:'#5a1c65', cream:'#f7f3ea' };
-  var PX = 422.93, PY = 394.96, CX = 235.8, CY = 235.6;
-
-  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function seg(t, a, d){ return clamp((t - a) / d); }
-  function oc(p){ return 1 - Math.pow(1 - p, 3); }
-  function io(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
-  function ob(p, s){ s = s || 1.7; var c = s + 1; return 1 + c * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); }
-  function f(n){ return Math.round(n * 100) / 100; }
-  function rnd(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-  function trDur(s){ return s.td ? s.td : s.tr === 'sl' ? .4 : s.tr === 'page' ? (s.dur || .7) : s.k === 'olas' ? s.dur : 0; }
-
-  /* ---------- encuadre: en pantallas verticales (celular) cada foto usa su propio punto de enfoque (posM)
-     y las tomas con fitM se muestran completas sobre un fondo desenfocado ---------- */
-  function encuadre(){
-    var vert = window.innerWidth < window.innerHeight;
-    TOMAS.forEach(function(s){
-      if (!s.el) return;
-      if (s.m) { s.m.style.objectPosition = (vert && s.posM) ? s.posM : (s.pos || ''); s.m.style.transformOrigin = (vert && s.posM) ? s.posM : ''; }
-      if (s.fitM) s.el.classList.toggle('fitm', vert);
-      /* video propio para celular (srcM): se cambia si la pantalla pasa de horizontal a vertical o al revés */
-      if (s.srcM && s.v && s.vertSrc !== vert) { s.vertSrc = vert; s.v.poster = vert ? s.posterM : s.poster; s.v.src = vert ? s.srcM : s.src; try { s.v.load(); } catch (e) {} }
-    });
-  }
-  window.addEventListener('resize', encuadre);
-
-  /* ---------- construir las tomas ---------- */
-  var shots = $('ixShots'), media = [];
-  TOMAS.forEach(function(s, i){
-    var d = document.createElement('div'); d.className = 'ix-l'; s.el = d;
-    /* en celular (pantalla vertical) una foto puede cambiarse por su propio video vertical (vidM) */
-    if (s.k === 'img' && s.vidM && window.innerWidth < window.innerHeight) {
-      var vm = document.createElement('video'); vm.muted = true; vm.defaultMuted = true; vm.playsInline = true;
-      vm.setAttribute('muted', ''); vm.setAttribute('playsinline', ''); vm.loop = true; vm.preload = 'auto'; vm.poster = s.posterM; vm.src = s.vidM;
-      d.appendChild(vm); s.m = vm; s.v = vm; s.posM = ''; s.pos = '';
-      media.push(new Promise(function(r){ if (vm.readyState >= 4) r(); else { vm.addEventListener('canplaythrough', r, { once:true }); vm.addEventListener('error', r, { once:true }); } }));
-      try { vm.load(); } catch (e) {}
-    } else if (s.k === 'img') {
-      var im = new Image(); im.src = s.src; im.alt = ''; im.decoding = 'async'; if (s.pos) im.style.objectPosition = s.pos; d.appendChild(im); s.m = im;
-      media.push(new Promise(function(r){ if (im.complete) r(); else { im.onload = r; im.onerror = r; } }));
-    } else if (s.k === 'vid') {
-      var v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true;
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.loop = true; v.preload = 'auto'; var vert0 = s.srcM && window.innerWidth < window.innerHeight; s.vertSrc = !!vert0; v.poster = vert0 ? s.posterM : s.poster; v.src = vert0 ? s.srcM : s.src; if (s.pos) v.style.objectPosition = s.pos;
-      if (s.fitM) { var bl = new Image(); bl.src = s.poster; bl.alt = ''; bl.className = 'ix-blur'; d.appendChild(bl); }
-      d.appendChild(v); s.m = v; s.v = v;
-      media.push(new Promise(function(r){ if (v.readyState >= 4) r(); else { v.addEventListener('canplaythrough', r, { once:true }); v.addEventListener('error', r, { once:true }); } }));
-      try { v.load(); } catch (e) {}
-    } else if (s.k === 'pagina') {
-      /* una página de revista: margen de color, foto o video, palabra y número de página */
-      d.style.background = s.bg;
-      var pm;
-      if (/\.mp4$/.test(s.src)) {
-        pm = document.createElement('video'); pm.muted = true; pm.defaultMuted = true; pm.playsInline = true;
-        pm.setAttribute('muted', ''); pm.setAttribute('playsinline', ''); pm.loop = true; pm.preload = 'auto'; pm.poster = s.poster; pm.src = s.src; s.v = pm;
-        media.push(new Promise(function(r){ if (pm.readyState >= 4) r(); else { pm.addEventListener('canplaythrough', r, { once:true }); pm.addEventListener('error', r, { once:true }); } }));
-        try { pm.load(); } catch (e) {}
-      } else {
-        pm = new Image(); pm.src = s.src; pm.alt = '';
-        media.push(new Promise(function(r){ if (pm.complete) r(); else { pm.onload = r; pm.onerror = r; } }));
-      }
-      var pf = document.createElement('div'); pf.className = 'ix-pgfoto'; pf.appendChild(pm); d.appendChild(pf); s.m = pm;
-      var pwd = document.createElement('div'); pwd.className = 'ix-pgword'; pwd.style.color = s.fg; pwd.textContent = s.w; d.appendChild(pwd); s.wd = pwd;
-      var pn = document.createElement('div'); pn.className = 'ix-pgnum'; pn.style.color = s.fg; pn.innerHTML = '<b>' + s.n + '</b><span>Magazine PAC · Ed. 41</span>'; d.appendChild(pn); s.pn = pn;
-      var ps = document.createElement('div'); ps.className = 'ix-pgsh'; d.appendChild(ps); s.sh = ps;
-    } else if (s.k === 'abre') {
-      d.style.background = s.bg;
-    } else if (s.k === 'duo') {
-      /* foto o video en blanco y negro, teñido de un color, con una palabra grande */
-      var dm;
-      if (/\.mp4$/.test(s.src)) {
-        dm = document.createElement('video'); dm.muted = true; dm.defaultMuted = true; dm.playsInline = true;
-        dm.setAttribute('muted', ''); dm.setAttribute('playsinline', ''); dm.preload = 'auto'; dm.poster = s.poster; dm.src = s.src; s.v = dm;
-        media.push(new Promise(function(r){ if (dm.readyState >= 2) r(); else { dm.addEventListener('loadeddata', r, { once:true }); dm.addEventListener('error', r, { once:true }); } }));
-        try { dm.load(); } catch (e) {}
-      } else {
-        dm = new Image(); dm.src = s.src; dm.alt = '';
-        media.push(new Promise(function(r){ if (dm.complete) r(); else { dm.onload = r; dm.onerror = r; } }));
-      }
-      dm.className = 'ix-duo-m'; d.appendChild(dm); s.m = dm;
-      var tn = document.createElement('div'); tn.className = 'ix-tint'; tn.style.background = s.col; d.appendChild(tn); s.tn = tn;
-      var wd = document.createElement('div'); wd.className = 'ix-word' + (s.outline ? ' outline' : '') + (s.glow ? ' glow' : ''); wd.textContent = s.w; d.appendChild(wd); s.wd = wd;
-    } else if (s.k === 'kin') {
-      /* palabra sobre color plano, con un marco que se dibuja */
-      d.style.background = s.bg;
-      var kb = document.createElement('div'); kb.className = 'ix-kbox';
-      var kw = document.createElement('span'); kw.className = 'ix-kw'; kw.style.color = s.fg; kw.textContent = s.w; kb.appendChild(kw);
-      var kf = document.createElementNS(NS, 'svg'); kf.setAttribute('class', 'ix-kf'); kf.setAttribute('preserveAspectRatio', 'none'); kf.setAttribute('viewBox', '0 0 100 100');
-      var kr = document.createElementNS(NS, 'rect'); kr.setAttribute('x', 0); kr.setAttribute('y', 0); kr.setAttribute('width', 100); kr.setAttribute('height', 100);
-      kr.setAttribute('fill', 'none'); kr.setAttribute('stroke', s.fc); kr.setAttribute('stroke-width', s.sw); kr.setAttribute('vector-effect', 'non-scaling-stroke'); kr.setAttribute('pathLength', 1);
-      kr.style.strokeDasharray = '1'; kf.appendChild(kr); kb.appendChild(kf);
-      d.appendChild(kb); s.kb = kb; s.kw = kw; s.kr = kr; s.wd = kw;
-    } else if (s.k === 'perro') {
-      d.style.background = s.bg || '#fff';
-      var dw = document.createElement('div'); dw.className = 'ix-dog';
-      /* video del perrito animado (Magnific); la bolsa lleva el logo encima */
-      var pv = document.createElement('video'); pv.muted = true; pv.defaultMuted = true; pv.playsInline = true;
-      pv.setAttribute('muted', ''); pv.setAttribute('playsinline', ''); pv.preload = 'auto'; pv.poster = s.poster; pv.src = s.src;
-      dw.appendChild(pv); s.v = pv;
-      var bi = document.createElementNS(NS, 'svg'); bi.setAttribute('class', 'ix-bagico'); bi.setAttribute('viewBox', '44 42 384 388');
-      var bu = document.createElementNS(NS, 'use'); bu.setAttribute('href', '#ixSymPos'); bu.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#ixSymPos'); bi.appendChild(bu); dw.appendChild(bi);
-      d.appendChild(dw); s.m = dw;
-      /* "DE MAGAZINE PAC": las letras se arman por partes */
-      var pw = document.createElement('div'); pw.className = 'ix-word ix-dogw'; s.lt = [];
-      if (s.w) s.w.split('').forEach(function(ch, j){ var o = document.createElement('span'); o.textContent = ch; pw.appendChild(o); s.lt.push({ el:o, dx:(rnd(j + 21) - .5) * 260, dy:(rnd(j + 33) - .5) * 160, r:(rnd(j + 7) - .5) * 70 }); });
-      if (s.w) { d.appendChild(pw); s.wd = pw; }
-      media.push(new Promise(function(r){ if (pv.readyState >= 4) r(); else { pv.addEventListener('canplaythrough', r, { once:true }); pv.addEventListener('error', r, { once:true }); } }));
-      try { pv.load(); } catch (e) {}
-    } else if (s.k === 'pat') {
-      d.style.background = COL.navy;
-      var sv = document.createElementNS(NS, 'svg'); s.g = document.createElementNS(NS, 'g'); sv.appendChild(s.g); d.appendChild(sv);
-    } else if (s.k === 'olas') {
-      var so = document.createElementNS(NS, 'svg'); so.setAttribute('viewBox', '0 0 1000 1000'); so.setAttribute('preserveAspectRatio', 'none');
-      s.p = [COL.y, COL.m, COL.b].map(function(c){ var p = document.createElementNS(NS, 'path'); p.setAttribute('fill', c); so.appendChild(p); return p; });
-      d.appendChild(so); d.style.visibility = 'hidden';
-    } else if (s.k === 'solido') {
-      d.style.background = s.bg; s.dots = [];
-      for (var k = 0; k < 22; k++) { var o = document.createElement('i'); o.className = 'ix-dot'; var z = 3 + rnd(k) * 5; o.style.width = o.style.height = f(z) + 'px'; o.style.opacity = f(.25 + rnd(k + 9) * .6); d.appendChild(o); s.dots.push(o); }
-    } else if (s.k === 'franjas') {
-      var sf = document.createElementNS(NS, 'svg'); sf.setAttribute('viewBox', '0 0 1000 1000'); sf.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      var bg = document.createElementNS(NS, 'rect'); bg.setAttribute('width', 1000); bg.setAttribute('height', 1000); bg.setAttribute('fill', COL.navy); sf.appendChild(bg);
-      var gr = document.createElementNS(NS, 'g'); gr.setAttribute('transform', 'rotate(-32 500 500)'); sf.appendChild(gr);
-      s.g = document.createElementNS(NS, 'g'); gr.appendChild(s.g);
-      var cols = [COL.y, COL.navy, COL.cream, COL.m, COL.navy, COL.b, COL.cream, COL.navy], wd = [70, 46, 34, 70, 40, 70, 26, 54], x = -1600;
-      for (var rep = 0; rep < 6; rep++) for (var c = 0; c < cols.length; c++) {
-        var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x); r.setAttribute('y', -800); r.setAttribute('width', wd[c]); r.setAttribute('height', 2600); r.setAttribute('fill', cols[c]); s.g.appendChild(r); x += wd[c];
-      }
-      s.period = wd.reduce(function(a, b){ return a + b; }, 0);
-      d.appendChild(sf);
-    } else if (s.k === 'plano') {
-      d.style.background = s.bg; s.tl = [];
-      var sets = s.tiles === undefined ? [] : [[0, 2, 4, 1, 6, 3], [1, 5, 3, 7, 0, 2], [4, 0, 2, 5, 3, 1]][s.tiles];
-      sets.forEach(function(n, j){
-        var o = document.createElement('i'); o.className = 'ix-tile';
-        var col = n % 6, row = n >= 6 ? 1 : 0;
-        o.style.backgroundPosition = f(col * 20) + '% ' + f(row * 33.333) + '%';
-        d.appendChild(o); s.tl.push({ el:o, a:(j / sets.length) * 6.283 + s.tiles * .5, r:1.05 + rnd(j + s.tiles * 7) * .55, rot:(rnd(j + 3) - .5) * 50 });
-      });
-    } else {
-      d.style.background = s.bg || '#fff';
-    }
-    if (s.w && (s.k === 'img' || s.k === 'vid')) {
-      /* palabra de la ráfaga, con una barra de color debajo */
-      var bw = document.createElement('div'); bw.className = 'ix-bw' + (s.hide ? ' low' : ''); if (!s.hide) s.noshade = 1;
-      bw.innerHTML = '<span>' + s.w + '</span><i style="background:' + ['#fcc00d', '#e0247a', '#3f8fd8'][i % 3] + '"></i>';
-      d.appendChild(bw); s.bw = bw;
-    }
-    if (!s.sh) { var sh0 = document.createElement('div'); sh0.className = 'ix-pgsh'; d.appendChild(sh0); s.sh = sh0; }
-    shots.appendChild(d);
-  });
-  encuadre();
-  TOMAS.forEach(function(s, i){ s.cover = i + 1 < TOMAS.length ? TOMAS[i + 1].t + trDur(TOMAS[i + 1]) : 1e9; });
-
-  /* ---------- construir los textos (palabra por palabra) ---------- */
-  var capBox = $('ixCap');
-  TEXTOS.forEach(function(c){
-    var d = document.createElement('div'); d.className = 'ix-c' + (c.box ? ' box' : '');
-    var eb = document.createElement('div'); eb.className = 'ix-eb'; var es = document.createElement('span'); es.textContent = c.eb; eb.appendChild(es); d.appendChild(eb);
-    var tx = document.createElement('div'); tx.className = 'ix-tx'; c.w = [];
-    c.tx.split(' ').forEach(function(w, i){
-      if (i) tx.appendChild(document.createTextNode(' '));
-      var o = document.createElement('span'); o.className = 'ix-w'; var n = document.createElement('span'); n.className = 'ix-wi'; n.textContent = w; o.appendChild(n); tx.appendChild(o); c.w.push(n);
-    });
-    d.appendChild(tx); capBox.appendChild(d); c.el = d; c.es = es;
-  });
-
-  /* ---------- tamaño del ícono y patrón ---------- */
-  var hdr = $('ixHdr'), logo = $('ixLogo'), icon = $('inIcon'), wordClip = $('ixWordClipR'), lineEl = $('ixLine'), salud = $('ixSalud'), tileR = $('ixTile'), word = $('ixWord'), wordIn = $('ixWordIn'), tag = $('inTag');
-  var pg = { Y:$('pgY'), M:$('pgM'), B:$('pgB') };
-  var pos = el.querySelectorAll('.ix-pos'), mono = el.querySelectorAll('.ix-mono');
-  var shade = $('ixShade'), edge = $('ixEdge'), edgeL = $('ixEdgeL');
-  var wipes = el.querySelectorAll('.in-wipe i'), skipBtn = $('inSkip');
-  var vw, vh, H, kC, patUses = [], gp;
-  function layout(){
-    vw = window.innerWidth; vh = window.innerHeight;
-    var lw = vw <= 760 ? vw * .9 : Math.min(vw * .86, 960, vh * 1.4);
-    el.style.setProperty('--lw', f(lw) + 'px');
-    var u = lw / 1300;
-    H = vh > vw ? Math.max(84, Math.min(vw * .3, 200)) : Math.max(84, Math.min(Math.min(vw, vh) * .25, 230));
-    kC = H / (388 * u);
-    el.style.setProperty('--ts', f(H * .58) + 'px');
-    el.style.setProperty('--ih', f(H) + 'px');
-    /* patrón de íconos pequeños */
-    /* tamaño de las palabras grandes: que ocupen casi todo el ancho */
-    TOMAS.forEach(function(s){
-      if (!s.wd) return;
-      if (s.k === 'pagina') { s.wd.style.fontSize = '100px'; var wp = s.wd.scrollWidth || 1; s.wd.style.fontSize = f(Math.min(100 * vw * (vh > vw ? .7 : .6) / wp, Math.min(vh * .2, vw * .2))) + 'px'; return; }
-      var target = s.k === 'kin' ? Math.min(vw * (vh > vw ? .8 : .6), 900) : s.k === 'perro' ? Math.min(vw * .86, 760) : vw * .84;
-      var maxH = s.k === 'kin' ? vh * .16 : s.k === 'perro' ? vh * .085 : vh * .24;
-      s.wd.style.fontSize = '100px';
-      var wpx = s.wd.scrollWidth || 1;
-      s.wd.style.fontSize = f(Math.min(100 * target / wpx, maxH)) + 'px';
-    });
-    var P = TOMAS.filter(function(x){ return x.k === 'pat'; })[0];
-    if (!P) return;
-    P.g.textContent = ''; patUses = [];
-    gp = H * .64; var sz = H * .34;
-    var nx = Math.ceil(vw / gp / 2) + 1, ny = Math.ceil(vh / gp / 2) + 1;
-    for (var i = -nx; i <= nx; i++) for (var j = -ny; j <= ny; j++) {
-      if (!i && !j) continue;
-      var u2 = document.createElementNS(NS, 'use');
-      u2.setAttribute('href', '#ixSymMono'); u2.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#ixSymMono');
-      u2.setAttribute('x', f(vw / 2 + i * gp - sz / 2)); u2.setAttribute('y', f(vh / 2 + j * gp - sz / 2));
-      u2.setAttribute('width', f(sz)); u2.setAttribute('height', f(sz));
-      P.g.appendChild(u2);
-      patUses.push({ el:u2, ph:.05 + (Math.abs(i) + Math.abs(j)) * .05 + rnd(i * 31 + j) * .25, c:null });
-    }
-    P.g.parentNode.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
-    P.g.parentNode.setAttribute('width', vw); P.g.parentNode.setAttribute('height', vh);
-  }
-
-  function slice(p, dir){
-    var X = -24 + 148 * p;
-    if (dir === 1) return 'polygon(130% 0,' + f(100 - X) + '% 0,' + f(124 - X) + '% 100%,130% 100%)';
-    if (dir === 2) return 'polygon(0 -30%,100% -30%,100% ' + f(X - 24) + '%,0 ' + f(X) + '%)';
-    if (dir === 3) return 'polygon(0 130%,100% 130%,100% ' + f(124 - X) + '%,0 ' + f(100 - X) + '%)';
-    return 'polygon(-30% 0,' + f(X) + '% 0,' + f(X - 24) + '% 100%,-30% 100%)';
-  }
-
-  var outDone = false, ended = false, manual = false, lastMode = '';
-  function render(t, rt){
-    var cur = 0;
-    /* tomas */
-    for (var i = 0; i < TOMAS.length; i++) {
-      var s = TOMAS[i], start = i ? s.t : -1e9, td = trDur(s);
-      var vis = t >= start && t < s.cover;
-      s.el.style.visibility = vis ? 'visible' : 'hidden';
-      if (i && t >= s.t + td * .5) cur = i;
-      if (s.v) {   /* cada video solo corre mientras se ve */
-        if (manual) { if (vis) { try { s.v.currentTime = (s.from || 0) + Math.max(0, t - s.t); } catch (e) {} } }
-        else if (vis && !s.on) { s.on = true; s.kick = 0; try { if (s.from) s.v.currentTime = s.from; } catch (e) {} var pr = s.v.play(); if (pr && pr.catch) pr.catch(function(){}); }
-        else if (vis && s.on && s.v.paused && !s.v.ended && rt - (s.kick || 0) > .3) { s.kick = rt; var pr2 = s.v.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); }   /* si el navegador lo pausó, lo reanuda */
-        else if (!vis && s.on) { s.on = false; s.v.pause(); }
-      }
-      if (!vis) continue;
-      var lt = t - s.t;
-      if (s.tr === 'sl') { var p = seg(t, s.t, td); s.el.style.clipPath = p < 1 ? slice(oc(p), s.dir || 0) : 'none'; }
-      /* transiciones rápidas de las ráfagas (cada una dura una fracción del golpe) */
-      var inT = '', pq = seg(t, s.t, td || .01);
-      if (s.tr === 'circ') s.el.style.clipPath = pq < 1 ? 'circle(' + f(oc(pq) * 76) + '% at 50% 50%)' : 'none';
-      else if (s.tr === 'barn') s.el.style.clipPath = pq < 1 ? 'inset(0 ' + f(50 - 50 * oc(pq)) + '% 0 ' + f(50 - 50 * oc(pq)) + '%)' : 'none';
-      else if (s.tr === 'blinds') {
-        /* persianas: cuatro franjas que se abren; un solo polígono que va y vuelve por el borde inferior */
-        var bq = oc(pq) * 25, pts = [];
-        [0, 25, 50, 75].forEach(function(x){ pts.push(x + '% 100%', x + '% 0', f(x + bq + .6) + '% 0', f(x + bq + .6) + '% 100%');   /* +.6: las franjas se solapan un poco para que no queden líneas finas entre ellas */ });
-        pts.push('0% 100%');
-        s.el.style.clipPath = pq < 1 ? 'polygon(' + pts.join(',') + ')' : 'none';
-      }
-      else if (s.tr === 'push' && pq < 1) inT = 'translateX(' + f((1 - io(pq)) * 100 * (s.dir === 1 ? -1 : 1)) + '%)';
-      else if (s.tr === 'zoom' && pq < 1) { inT = 'scale(' + f((1.5 - .5 * oc(pq)) * 1000) / 1000 + ')'; }
-      if (s.tr === 'zoom') s.el.style.opacity = pq < 1 ? f(clamp(pq * 2.5)) : 1;
-      /* paso de página: la toma anterior gira sobre su borde izquierdo y deja ver esta */
-      var nx = TOMAS[i + 1];
-      if (nx && nx.tr === 'push' && t >= nx.t && t < nx.t + trDur(nx)) {
-        s.el.style.transform = 'translateX(' + f(-io(seg(t, nx.t, trDur(nx))) * 100 * (nx.dir === 1 ? -1 : 1)) + '%)';
-      } else if (nx && nx.tr === 'page' && t >= nx.t) {
-        var pp = io(seg(t, nx.t, trDur(nx))), ang = -180 * pp;
-        s.el.style.zIndex = 3;
-        s.el.style.transformOrigin = '0% 50%';
-        s.el.style.transform = 'perspective(' + f(Math.max(vw, vh) * 1.6) + 'px) rotateY(' + f(ang) + 'deg)';
-        s.el.style.visibility = ang > -90 ? 'visible' : 'hidden';
-        if (s.sh) s.sh.style.opacity = f(Math.sin(Math.PI * pp) * .55);
-      } else if (inT) { s.el.style.transform = inT; }
-      else if (s.el.style.transform) { s.el.style.transform = ''; s.el.style.zIndex = ''; if (s.sh) s.sh.style.opacity = 0; }
-      if (s.bw) {
-        var pbw = oc(seg(t, s.t + (s.tr === 'sl' ? .08 : s.tr === 'blinds' ? (s.td || .24) * .5 : 0), .22));
-        var nxW = TOMAS[i + 1], outW = nxW ? 1 - seg(t, nxW.t, .06) : 1;
-        s.bw.style.opacity = f(clamp(pbw * 2) * outW);
-        s.bw.style.transform = 'translateX(-50%) scale(' + f((1.22 - .22 * pbw) * 1000) / 1000 + ')';
-        s.bw.lastChild.style.transform = 'scaleX(' + f(oc(seg(t, s.t + .1, .3))) + ')';
-      }
-      if (s.k === 'img') {
-        var sc = 1.1 - .07 * clamp(lt / 2.4);
-        if (s.punch && t >= s.punch) sc *= 1 + .16 * oc(seg(t, s.punch, .2));
-        s.m.style.transform = 'scale(' + f(sc * 1000) / 1000 + ')';
-      } else if (s.k === 'pagina') {
-        s.m.style.transform = 'scale(' + f((1.1 - .07 * clamp(lt / 2)) * 1000) / 1000 + ')';
-        var pw1 = io(seg(t, s.t + (s.tr === 'page' ? .35 : .2), .55));
-        s.wd.style.clipPath = 'inset(-10% ' + f(100 - pw1 * 100) + '% -10% 0)';
-        s.wd.style.transform = 'translateX(' + f((1 - pw1) * -20) + 'px)';
-        s.pn.style.opacity = f(oc(seg(t, s.t + .5, .4)));
-      } else if (s.k === 'duo') {
-        s.m.style.transform = 'scale(' + f((1.12 - .08 * clamp(lt / 1.6)) * 1000) / 1000 + ')';
-        s.tn.style.opacity = s.tintIn ? f(.3 + .7 * io(seg(t, s.t + .1, .55))) : 1;
-        var pw0 = oc(seg(t, s.t + (i ? .12 : .25), .34));
-        s.wd.style.opacity = f(clamp(pw0 * 3));
-        s.wd.style.filter = 'blur(' + f((1 - pw0) * 18) + 'px)';
-        s.wd.style.transform = 'translate(-50%,-50%) translateX(' + f(-(1 - pw0) * vw * .12) + 'px) translateY(' + f(lt * 7) + 'px) scale(' + f((1 + .9 * (1 - pw0)) * 1000) / 1000 + ',' + f((1 - .25 * (1 - pw0)) * 1000) / 1000 + ')';
-      } else if (s.k === 'kin') {
-        var pk = seg(t, s.t + .03, .36), ek = s.anim === 'pop' ? ob(pk, 1.8) : oc(pk), tk = '';
-        if (s.anim === 'rot') tk = 'translateX(' + f(-(1 - ek) * vw * .2) + 'px) rotate(' + f(-16 * (1 - ek)) + 'deg)';
-        else if (s.anim === 'pop') tk = 'scale(' + f((.55 + .45 * ek) * 1000) / 1000 + ')';
-        else tk = 'translateY(' + f((1 - ek) * vh * .12) + 'px)';
-        s.kw.style.transform = tk; s.kw.style.opacity = f(clamp(pk * 3));
-        if (s.fg2) s.kw.style.color = t > s.t + .32 ? s.fg2 : s.fg;
-        s.kr.style.strokeDashoffset = f(1 - io(seg(t, s.t + .08, .42)));
-        s.kb.style.transform = 'translate(-50%,-50%) scale(' + f((1 + .03 * lt) * 1000) / 1000 + ')';
-      } else if (s.k === 'perro') {
-        /* el perrito entra con un pequeño rebote; el resto del movimiento viene del video */
-        /* el perrito se asoma desde el borde derecho de la página */
-        var pz = ob(seg(t, s.t + .3, .6), 1.4);
-        s.m.style.transform = 'translate(-50%,-50%) translateX(' + f((1 - pz) * vw * .6) + 'px) rotate(' + f((1 - pz) * 14) + 'deg)';
-        for (var jd = 0; s.lt && jd < s.lt.length; jd++) {
-          var LT = s.lt[jd], pl = oc(seg(t, s.t + .2 + .025 * jd, .32));
-          LT.el.style.transform = 'translate(' + f(LT.dx * (1 - pl)) + 'px,' + f(LT.dy * (1 - pl)) + 'px) rotate(' + f(LT.r * (1 - pl)) + 'deg)';
-          LT.el.style.opacity = f(clamp(pl * 2.5));
-        }
-      } else if (s.k === 'vid') {
-        s.m.style.transform = 'scale(' + f((1.07 - .04 * clamp(lt / 1.2)) * 1000) / 1000 + ')';
-      } else if (s.k === 'pat') {
-        /* parpadeo de colores en el patrón */
-        var cyc = rt % 1.7, cols = [COL.y, COL.m, '#4f8fd6'];
-        for (var q = 0; q < patUses.length; q++) {
-          var U = patUses[q], c = 'rgba(247,243,234,.88)';
-          if (cyc > U.ph && cyc < U.ph + .42) c = cols[Math.floor((cyc - U.ph) / .1) % 3];
-          if (c !== U.c) { U.c = c; U.el.style.fill = c; }
-        }
-        var ps = 1.12 - .12 * oc(clamp(rt / .9));
-        s.g.setAttribute('transform', 'translate(' + f(vw / 2) + ' ' + f(vh / 2) + ') scale(' + f(ps * 1000) / 1000 + ') translate(' + f(-vw / 2) + ' ' + f(-vh / 2) + ')');
-      } else if (s.k === 'olas') {
-        for (var w = 0; w < 3; w++) {
-          var qw = io(seg(t, s.t + w * s.dur * .2, s.dur * .6)), y = 1090 - 1220 * qw, dd = 'M0 1000 L0 ' + f(y);
-          for (var xx = 0; xx <= 1000; xx += 50) dd += ' L' + xx + ' ' + f(y + 34 * Math.sin(xx / 1000 * 9.4 + t * 9 + w * 1.7));
-          s.p[w].setAttribute('d', dd + ' L1000 1000 Z');
-        }
-      } else if (s.k === 'solido') {
-        for (var k = 0; k < s.dots.length; k++) {
-          var dx = rnd(k + 1) * vw, dy = (rnd(k + 5) * vh - lt * (40 + rnd(k + 2) * 60) + vh) % vh;
-          s.dots[k].style.transform = 'translate(' + f(dx) + 'px,' + f(dy) + 'px)';
-        }
-      } else if (s.k === 'franjas') {
-        s.g.setAttribute('transform', 'translate(' + f(-(lt * 380) % s.period) + ' 0)');
-      } else if (s.k === 'plano') {
-        for (var j = 0; j < s.tl.length; j++) {
-          var T = s.tl[j], pj = seg(t, s.t + .03 * j, .3), sj = ob(pj, 1.6), rr = T.r * H * (.85 + .15 * pj);
-          var a = T.a + lt * .35;
-          T.el.style.transform = 'translate(' + f(Math.cos(a) * rr * 1.35) + 'px,' + f(Math.sin(a) * rr) + 'px) rotate(' + f(T.rot + lt * 40) + 'deg) scale(' + f(sj) + ')';
-        }
-      }
-    }
-    var S = TOMAS[cur];
-    /* línea en el borde del corte diagonal */
-    var es = null; for (var e = 0; e < TOMAS.length; e++) { var E = TOMAS[e]; if (E.edge && t >= E.t && t < E.t + trDur(E)) es = E; }
-    if (es) { var pe = oc(seg(t, es.t, trDur(es))), X = -24 + 148 * pe; edgeL.setAttribute('x1', f(X)); edgeL.setAttribute('x2', f(X - 24)); edge.style.opacity = 1; } else edge.style.opacity = 0;
-    shade.style.opacity = ((S.k === 'img' || S.k === 'vid') && !S.noshade) ? 1 : 0;
-    el.classList.toggle('light', S.k === 'fin' || S.k === 'perro' || S.k === 'abre' || (S.k === 'pagina' && S.fg !== '#ffffff'));
-
-    /* versión del logo: positiva, negativa o azul */
-    var mode = S.ico;
-    if (mode !== lastMode) {
-      lastMode = mode;
-      for (var a1 = 0; a1 < pos.length; a1++) pos[a1].setAttribute('opacity', mode === 'pos' ? 1 : 0);
-      for (var a2 = 0; a2 < mono.length; a2++) { mono[a2].setAttribute('opacity', mode === 'pos' ? 0 : 1); mono[a2].setAttribute('fill', mode === 'azul' ? COL.navy : '#fff'); }
-      logo.classList.toggle('neg', mode === 'neg');
-    }
-    tileR.setAttribute('opacity', S.tile ? 1 : 0);
-    var nxS = TOMAS[cur + 1];
-    icon.style.opacity = (S.hide || (nxS && nxS.hide && t >= nxS.t) || S.k === 'pagina' || S.k === 'duo' || S.k === 'kin' || S.k === 'perro') ? 0 : 1;
-    if (hdr) hdr.style.opacity = 0;
-
-    /* ícono: pulso en cada corte, aparición inicial y viaje final */
-    var pulse = cur ? Math.pow(1 - seg(t, S.t, .38), 2) * .06 : 0;
-    var intro0 = ob(seg(rt, .05, .45), 1.5);
-    var m = io(seg(t, T_NOMBRE, 1));
-    var k = (kC * (1 + pulse) * (cur ? 1 : intro0)) * (1 - m) + m;
-    var tx = (650 - CX) * (1 - m), ty = (311.5 - CY) * (1 - m);
-    icon.setAttribute('transform', 'translate(' + f(CX + tx) + ' ' + f(CY + ty) + ') scale(' + f(Math.max(k, .001) * 1000) / 1000 + ') translate(' + (-CX) + ' ' + (-CY) + ')');
-    /* las páginas se separan y se vuelven a armar en las franjas */
-    var dp = S.dec ? Math.sin(Math.PI * seg(t, S.t + .15, 1.05)) : 0;
-    /* final: las hojas se abren en abanico y luego se pasan como páginas de revista (dos veces) */
-    var hoj = function(k){
-      var op = S.k === 'abre' ? 1 - ob(seg(t, .08 + .08 * k, .4), 1.3) : 0;            /* al inicio: se abren en abanico */
-      var fl = S.k === 'fin' ? 1 - oc(seg(t, S.t + .12 + .12 * k, .6)) : 0;            /* al final: vuelven volando */
-      var r1 = Math.sin(Math.PI * seg(t, T_HOJAS + .13 * k, .5));                     /* se pasan una vez más */
-      var zz = (S.k === 'abre' && k === 0) ? 1 + 45 * Math.pow(io(seg(t, .53, .4)), 2) : 1;   /* la amarilla llena la pantalla */
-      return { rot: op * [0, 21.5, 42.5][k] + fl * [-30, -10, 25][k] + r1 * [10, 24, 40][k], sy: 1 - r1 * .22, z: zz * (1 + 5 * fl * fl), zc: zz > 1, o: (fl > .98 || (S.k === 'abre' && k > 0 && t > .66)) ? 0 : 1 };
-    };
-    var hY = hoj(0), hM = hoj(1), hB = hoj(2);
-    function pgT(h, dx, dy, a){ return 'translate(' + (h.zc ? '330 225' : PX + ' ' + PY) + ') scale(' + f(h.z * 1000) / 1000 + ') translate(' + (h.zc ? '-330 -225' : (-PX) + ' ' + (-PY)) + ') translate(' + f(dx * dp) + ' ' + f(dy * dp) + ') rotate(' + f(a * dp + h.rot) + ' ' + PX + ' ' + PY + ') translate(' + PX + ' ' + PY + ') scale(1 ' + f(h.sy * 1000) / 1000 + ') translate(' + (-PX) + ' ' + (-PY) + ')'; }
-    pg.Y.setAttribute('opacity', hY.o); pg.M.setAttribute('opacity', hM.o); pg.B.setAttribute('opacity', hB.o);
-    pg.Y.setAttribute('transform', pgT(hY, 34, -46, 9));
-    pg.M.setAttribute('transform', pgT(hM, -40, -10, -7));
-    pg.B.setAttribute('transform', pgT(hB, -30, 40, -11));
-    /* el nombre sale desde detrás del ícono */
-    /* el borde del recorte sigue al ícono, así las letras salen de detrás de él */
-    var mw = io(seg(t, T_NOMBRE + .15, 1));
-    wordClip.setAttribute('x', f(CX + tx + k * (PX + 8 - CX)));
-    word.setAttribute('opacity', m > 0 ? 1 : 0);
-    wordIn.setAttribute('transform', 'translate(' + f(-540 * (1 - mw)) + ' 0)');
-    lineEl.setAttribute('x2', f(854.19 + (1248.26 - 854.19) * io(seg(t, T_NOMBRE + .5, .5))));
-    var psd = oc(seg(t, T_NOMBRE + .62, .5));
-    salud.setAttribute('opacity', f(psd));
-    salud.setAttribute('transform', 'translate(848.02 ' + f(547.56 + 26 * (1 - psd)) + ') scale(.99 1)');
-    var pt = oc(seg(t, T_NOMBRE + .8, .55));
-    tag.style.opacity = f(pt); tag.style.transform = 'translateY(' + f(10 * (1 - pt)) + 'px)';
-
-    /* textos */
-    for (var ci = 0; ci < TEXTOS.length; ci++) {
-      var C = TEXTOS[ci], on = t >= C.a - .02 && t <= C.b + .3;
-      C.el.style.visibility = on ? 'visible' : 'hidden';
-      if (!on) continue;
-      var pe2 = ob(seg(t, C.a, .3), 1.2), oe = io(seg(t, C.b - .05, .2));
-      C.es.style.transform = 'translateY(' + f(((1 - pe2) - oe) * 115) + '%)';
-      for (var wi = 0; wi < C.w.length; wi++) {
-        var pin = ob(seg(t, C.a + .03 + .045 * wi, .34), 1.2), pout = io(seg(t, C.b + .02 * wi, .2));
-        C.w[wi].style.transform = 'translateY(' + f(((1 - pin) - pout) * 118) + '%)';
-      }
-    }
-
-    /* salida: barrido de colores que descubre la portada */
-    for (var wv = 0; wv < 3; wv++) {
-      var pw = seg(t, T_EXIT + GAP * wv, WIPE);
-      wipes[wv].style.transform = 'translateX(' + f(-140 + 280 * io(pw)) + '%) skewX(-14deg)';
-    }
-    var cover = seg(t, T_EXIT + 2 * GAP, WIPE) >= .5;
-    if (cover && !outDone) { outDone = true; el.classList.add('out'); body.classList.remove('intro'); stopVideos(); reanudarRevista(); }
-    if (!cover && outDone) { outDone = false; el.classList.remove('out'); body.classList.add('intro'); }
-  }
-
-  function stopVideos(){ TOMAS.forEach(function(s){ if (s.v) { s.on = false; s.v.pause(); } }); }
-
-  /* ---------- reloj ---------- */
-  var raf = 0, t0 = null, offset = 0, ready = false, holdAt = null;
-  function finish(){
-    if (ended) return; ended = true;
-    cancelAnimationFrame(raf); stopVideos(); reanudarRevista(); if (au && !au.paused) fadeMusic();
-    body.classList.remove('intro');
-    document.removeEventListener('keydown', onKey, true);
-    window.removeEventListener('resize', layout);
-    if (el.parentNode) el.parentNode.removeChild(el);
-  }
-  function frame(now){
-    if (manual || ended) return;
-    if (t0 === null) t0 = now;
-    var rt = (now - t0) / 1000, t = rt + offset;
-    /* si las fotos y videos no han cargado, el patrón sigue animándose un momento */
-    if (!ready && t > HOLD) {
-      if (holdAt === null) holdAt = rt;
-      if (rt - holdAt < 4) { offset -= t - HOLD; t = HOLD; }
-    }
-    /* la música sigue a la intro: se detiene si la intro espera y se corrige si se desfasa */
-    if (musicOn && au) {
-      var holding = !ready && t <= HOLD + .001 && holdAt !== null && rt - holdAt < 4;
-      if (holding) { if (!au.paused) au.pause(); }
-      else if (t < 8.8) {
-        if (au.paused && !skipped) { try { au.currentTime = t; } catch (e) {} var pa = au.play(); if (pa && pa.catch) pa.catch(function(){}); }
-        else if (Math.abs(au.currentTime - t) > .3) { try { au.currentTime = t; } catch (e) {} }
-      }
-    }
-    render(W(t), rt);
-    if (W(t) >= T_END) { finish(); return; }
-    raf = requestAnimationFrame(frame);
-  }
-  function skip(){
-    if (ended) return;
-    skipped = true; fadeMusic();
-    ready = true;
-    var t = t0 === null ? 0 : (performance.now() - t0) / 1000 + offset;
-    if (W(t) < T_EXIT) offset += Wi(T_EXIT) - t;
-    skipBtn.blur();
-  }
-  function onKey(e){
-    if (ended) return;
-    if (!started && gate && !gateOk) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gate.click(); } e.stopPropagation(); return; }
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); }
-    e.stopPropagation();   /* mientras se ve la intro, las flechas no mueven la revista por detrás */
-  }
-  /* ---------- música ----------
-     Los navegadores no dejan sonar audio sin que la persona toque la página.
-     Se intenta reproducir; si el navegador lo bloquea aparece "Activar sonido",
-     y la música arranca en el punto exacto de la intro al tocar ese botón o cualquier parte. */
-  var au = $('ixAudio'), sndBtn = $('ixSnd'), musicOn = false, skipped = false;
-  function nowT(){ return t0 === null ? 0 : (performance.now() - t0) / 1000 + offset; }
-  function startMusic(){
-    if (!au || musicOn || ended || manual) return;
-    try { au.currentTime = Math.min(nowT(), 4.9); } catch (e) {}
-    au.volume = .55;   /* el archivo ya viene más bajo; aquí se suaviza un poco más en computador */
-    var pr = au.play();
-    if (pr && pr.then) pr.then(function(){ musicOn = true; sndBtn.classList.remove('on'); }, function(){ sndBtn.classList.add('on'); });
-    else musicOn = true;
-  }
-  function fadeMusic(){
-    if (!au || au.paused) return;
-    var v = au.volume, id = setInterval(function(){ v -= .08; if (v <= 0) { clearInterval(id); au.pause(); } else au.volume = v; }, 40);
-  }
-  sndBtn.addEventListener('click', function(e){ e.stopPropagation(); startMusic(); });
-  /* un clic en cualquier parte de la intro la salta */
-  el.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#ixSnd')) return; skip(); });
-  skipBtn.addEventListener('click', skip);
-  document.addEventListener('keydown', onKey, true);
-  window.addEventListener('resize', layout);
-
-  layout();
-  render(0, 0);
-  Promise.race([Promise.all(media), new Promise(function(r){ setTimeout(r, 6000); })]).then(function(){ ready = true; });
-
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var started = false;
-  function start(){
-    if (started || ended || manual) return; started = true;
-    layout();
-    el.classList.add('ready');
-    if (reduce) {
-      /* movimiento reducido: logo quieto un momento y aparece la portada */
-      render(T_NOMBRE + 1.5, 5);
-      setTimeout(function(){ el.style.transition = 'opacity .6s'; el.style.opacity = '0'; body.classList.remove('intro'); setTimeout(finish, 650); }, 1800);
-      return;
-    }
-    raf = requestAnimationFrame(frame);
-    startMusic();
-  }
-  /* espera las fuentes (máximo 1,8 s) para que los textos no cambien a mitad de la animación */
-  var fonts = document.fonts && document.fonts.load ? Promise.all([
-    document.fonts.load('800 100px Montserrat'), document.fonts.load('700 100px futura-100'), document.fonts.load('300 100px futura-pt'),
-    document.fonts.load('700 100px Jost'), document.fonts.load('300 100px Jost')
-  ]) : Promise.resolve();
-  /* la intro arranca cuando la persona toca la pantalla de inicio (así el navegador deja sonar la música) */
-  var gate = $('ixGate'), fontsOk = false, gateOk = !gate;
-  function tryStart(){ if (fontsOk && gateOk) start(); }
-  Promise.race([fonts, new Promise(function(r){ setTimeout(r, 1800); })]).then(function(){ fontsOk = true; tryStart(); }, function(){ fontsOk = true; tryStart(); });
-  if (gate) {
-    var gv = gate.querySelectorAll('video');
-    gate.addEventListener('click', function(e){
-      e.stopPropagation();
-      if (gateOk) return; gateOk = true;
-      gate.classList.add('fuera');
-      setTimeout(function(){ for (var i = 0; i < gv.length; i++) gv[i].pause(); if (gate.parentNode) gate.parentNode.removeChild(gate); }, 500);
-      tryStart(); startMusic();
-    });
-  }
-
-  /* para pruebas y para exportar a MP4: __intro.seek(segundos) congela la intro en ese instante */
-  window.__intro = {
-    duration: T_END, tomas: TOMAS, textos: TEXTOS,
-    seek: function(t){ if (!manual) layout(); manual = true; if (sndBtn) sndBtn.classList.remove('on'); cancelAnimationFrame(raf); el.classList.add('ready'); render(t, t); },
-    skip: skip
-  };
-})();
-</script>
-<!-- FIN INTRO JS -->
 </body>
 </html>
