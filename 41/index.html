@@ -231,6 +231,17 @@ body.reading .toast{bottom:22px}
 .chips2 span{padding:10px 18px;border-radius:99px;background:var(--brand-dark);color:#fff;font-weight:700;font-size:clamp(14px,1.4vh + .3vw,18px)}
 [data-at]{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 [data-at].in{opacity:1;transform:none}
+/* primera escena de dietas: la frase aparece por partes, al ritmo de la locución */
+.big.seq .ph[data-at]{opacity:1;transform:none;transition:none}
+.big.seq .ph>i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.45em);filter:blur(4px);transition:opacity .55s var(--ease),transform .55s var(--ease),filter .55s var(--ease);transition-delay:calc(var(--k) * .09s)}
+.big.seq .ph.in>i{opacity:1;transform:none;filter:none}
+.big.seq em .ph>i{transform:translateY(.45em) scale(.9)}
+.big.seq em .ph.in>i{transform:none}
+/* «Llega diciembre:» entra con su propia animación apenas aparece la escena */
+.big.seq .ph[data-at="0"]>i{opacity:0}
+.reader.open .scene.on .big.seq .ph[data-at="0"]>i{animation:seqIn .9s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(.75s + var(--k) * .25s)}
+@keyframes seqIn{0%{opacity:0;transform:translateY(.6em) scale(.85);filter:blur(6px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.big.seq .ph[data-at="0"]>i,.reader.open .scene.on .big.seq .ph[data-at="0"]>i{animation:none;opacity:1;transform:none;filter:none}}
 .stat{display:flex;align-items:baseline;gap:14px;margin-top:22px;padding-top:18px;border-top:2px solid var(--line)}
 .stat b{font-family:var(--font-display);font-weight:600;font-size:clamp(44px,6vh + 1.5vw,90px);line-height:.9;color:var(--accent-deep);white-space:nowrap}
 .stat span{font-size:clamp(14px,1.4vh + .3vw,18px);line-height:1.35;color:var(--muted);max-width:30ch}
@@ -1787,7 +1798,7 @@ img[data-broken]{visibility:hidden}
 
     <div class="stage" id="auStage" aria-live="polite">
       <!-- Cada escena aparece en el segundo indicado en data-t (segundos del audio unido). Los elementos con data-at aparecen en ese segundo. -->
-      <div class="scene" data-t="0"><div class="split"><p class="big">Llega diciembre: la natilla, los buñuelos, <em>la cena de Navidad</em>…</p><div class="aph"><img src="media/fotos/cena-navidad.jpg" alt="Familia compartiendo una cena navideña"></div></div></div>
+      <div class="scene" data-t="0"><div class="split"><p class="big seq"><span class="ph" data-at="0"><i style="--k:0">Llega</i> <i style="--k:1">diciembre:</i></span> <span class="ph" data-at="1.2"><i style="--k:0">la</i> <i style="--k:1">natilla,</i></span> <span class="ph" data-at="1.75"><i style="--k:0">los</i> <i style="--k:1">buñuelos,</i></span> <em><span class="ph" data-at="2.6"><i style="--k:0">la</i> <i style="--k:1">cena</i> <i style="--k:2">de</i> <i style="--k:3">Navidad…</i></span></em></p><div class="aph"><img src="media/fotos/cena-navidad.jpg" alt="Familia compartiendo una cena navideña"></div></div></div>
       <div class="scene" data-t="5.3"><p class="big">…y en enero, <em>la dieta milagro</em>.</p></div>
       <div class="scene" data-t="7.95"><p class="big huge">¿Te suena?</p></div>
       <div class="scene" data-t="9.1"><div class="split"><p class="big">Muchas personas compensan los excesos con <em>dietas rápidas</em>.</p><div class="aph"><img src="media/fotos/bascula.jpg" alt="Pies sobre una báscula"></div></div></div>
