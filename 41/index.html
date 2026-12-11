@@ -2541,7 +2541,7 @@ img[data-broken]{visibility:hidden}
   function rpAutoArm(r){ clearTimeout(r.__auto); r.__auto = setTimeout(function(){ if (openR === r && !r.classList.contains('on-promo')) rpGo(r, true); }, 5000); }
   function rpAutoStop(r){ clearTimeout(r.__auto); }
   /* volumen: arranca tenue (ni muy duro ni muy suave) y se puede subir, bajar o silenciar */
-  var VOL = .45;
+  var VOL = .25;   /* los dos artículos (dietas y tensión) arrancan al 25 % */
   function mkVol(m, wrap){
     var b = $('.vol-b', wrap), rg = $('input', wrap), last = VOL;
     function show(){ var v = m.muted ? 0 : m.volume; rg.value = v; wrap.classList.toggle('muted', v === 0); wrap.classList.toggle('low', v > 0 && v < .5); b.setAttribute('aria-label', v === 0 ? 'Activar sonido' : 'Silenciar'); rg.style.background = ''; }
